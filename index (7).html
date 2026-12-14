@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 48.0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 48.0px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 48.0px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px; --header-height: 0px; --bottom-padding: 48px;"><head><style>:root{--header-height:0px;--bottom-padding:48px}body{padding-top:var(--header-height,0)}</style><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>King Ventura Entregas Online</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root{--azul:#0b6fd6;--azul2:#084a8f;--preto:#0a0f16;--card:#121b28;--card2:#182636;--linha:#24384f;--txt:#f2f7fc;--mut:#9db4c9;--ok:#2fbf71;--amarelo:#f5b921;--vermelho:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--preto);color:var(--txt);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:700}
+input,select,textarea{font:inherit;width:100%;background:#0d1622;color:var(--txt);border:1.5px solid var(--linha);border-radius:12px;padding:12px;min-height:48px}
+label{font-size:.85rem;color:var(--mut);font-weight:600;display:block;margin:12px 0 5px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+header.top{background:linear-gradient(90deg,var(--azul2),var(--azul) 55%,#0a0f16);padding:16px 14px 14px;text-align:center;border-bottom:4px solid #fff}
+header.top img{width:86px;height:86px;object-fit:contain;border-radius:50%;background:#fff;padding:4px}
+.coroa{font-size:3rem;line-height:1}
+header.top h1{font-size:1.45rem;letter-spacing:.02em;margin-top:6px}
+.slogan{font-style:italic;color:#dbeafe;font-size:.95rem}
+.modo{margin:12px 0;padding:11px 14px;border-radius:12px;font-weight:700;text-align:center;font-size:.92rem}
+.modo.teste{background:#3a2c05;color:#ffd76a;border:1.5px dashed var(--amarelo)}
+.modo.online{background:#06351f;color:#7ee2ae;border:1.5px solid var(--ok)}
+.modo.erro{background:#3d0d10;color:#ff9a9e;border:1.5px solid var(--vermelho)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin:14px 0}
+.card h2{font-size:1.12rem;margin-bottom:6px}
+.sub{color:var(--mut);font-size:.9rem;line-height:1.45}
+.perfis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.perfil{background:var(--card2);color:var(--txt);border:2px solid var(--linha);padding:22px 10px;font-size:1.1rem;border-radius:16px}
+.perfil small{display:block;font-weight:400;color:var(--mut);font-size:.8rem;margin-top:4px}
+.perfil.sel{border-color:var(--azul);background:#0e2c4d}
+.btn-azul{background:var(--azul);color:#fff;width:100%}
+.btn-ok{background:var(--ok);color:#04160b}
+.btn-claro{background:#fff;color:#0a0f16}
+.btn-ghost{background:transparent;color:var(--mut);border:1.5px solid var(--linha)}
+.btn-mini{min-height:40px;padding:8px 12px;font-size:.88rem}
+.linha-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.linha-btns button{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.pedido{background:var(--card);border:1px solid var(--linha);border-left:6px solid var(--azul);border-radius:14px;padding:14px;margin:10px 0}
+.pedido.pronto{border-left-color:var(--amarelo)}
+.pedido.saiu{border-left-color:#b07fe8}
+.pedido.entregue{border-left-color:var(--ok);opacity:.75}
+.pedido .cab{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pedido .nome{font-weight:800;font-size:1.05rem}
+.badge{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.b-preparando{background:#0e2c4d;color:#8fc6ff}.b-pronto{background:#3a2c05;color:#ffd76a}.b-saiu{background:#2c1845;color:#cfa9ff}.b-entregue{background:#06351f;color:#7ee2ae}
+.pedido p{color:var(--mut);font-size:.92rem;line-height:1.5;margin-top:3px}
+.pedido p b{color:var(--txt)}
+.valor{font-size:1.15rem;font-weight:800;color:#7ee2ae}
+h3.grupo{margin:20px 0 4px;font-size:1rem;color:#bcd7f2}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.resumo .box{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.resumo .num{font-size:1.4rem;font-weight:800}
+.resumo .rot{font-size:.78rem;color:var(--mut)}
+ol.passos{margin:10px 0 10px 20px;line-height:1.65;font-size:.95rem}
+ol.passos li{margin-bottom:8px}
+code{background:#0d1622;border:1px solid var(--linha);border-radius:6px;padding:1px 6px;font-size:.85em;word-break:break-all}
+pre{background:#0d1622;border:1px solid var(--linha);border-radius:12px;padding:12px;overflow-x:auto;font-size:.78rem;line-height:1.5}
+.aviso{background:#2c1845;border:1px solid #6b4fa1;border-radius:12px;padding:12px;font-size:.9rem;line-height:1.5;margin-top:10px}
+#alertaNovo{display:none;background:var(--amarelo);color:#241a00;font-weight:800;text-align:center;padding:14px;border-radius:14px;margin:12px 0;font-size:1.05rem;animation:pulsa .6s infinite alternate}
+@keyframes pulsa{from{transform:scale(1)}to{transform:scale(1.02)}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}
+.topbar .quem{font-weight:800}
+.oculto{display:none!important}
+.vazio{text-align:center;color:var(--mut);padding:26px 10px}
+a.btnlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;min-height:44px;padding:10px 14px;font-weight:700;flex:1;text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo-king-ventura.webp" alt="Logo King Ventura" onerror="this.outerHTML='&lt;div class=&quot;coroa&quot;&gt;👑&lt;/div&gt;'">
+  <h1>King Ventura Entregas</h1>
+  <div class="slogan">“Aqui, quem entrega também é rei”</div>
+</header>
+<div class="wrap">
+  <div id="faixaModo" class="modo online">🟢 ONLINE — pedidos sincronizando entre os celulares (Supabase)</div>
+  <div id="alertaNovo">🔔 PEDIDO NOVO! Olha a lista abaixo 👇</div>
+
+  <section id="telaLogin" class="oculto">
+    <div class="card">
+      <h2>Quem está entrando?</h2>
+      <p class="sub">Escolha o perfil, digite seu nome e um PIN de 4 números. O entregador vê só as entregas dele e os ganhos — nada de gestão.</p>
+      <div class="perfis">
+        <button class="perfil sel" id="perfilAdm" onclick="selPerfil('adm')">👑 Adm<small>lança e acompanha pedidos</small></button>
+        <button class="perfil" id="perfilEnt" onclick="selPerfil('entregador')">🏍️ Entregador<small>só minhas entregas</small></button>
+      </div>
+      <label for="loginNome">Seu nome</label>
+      <input id="loginNome" placeholder="Ex.: Reinaldo" autocomplete="name">
+      <label for="loginPin">PIN (4 números)</label>
+      <input id="loginPin" inputmode="numeric" maxlength="4" placeholder="••••" type="password">
+      <p class="sub" id="dicaPin" style="margin-top:8px"></p>
+      <div style="height:14px"></div>
+      <button class="btn-azul" onclick="entrar()">Entrar</button>
+      <div class="linha-btns">
+        <button class="btn-ghost" onclick="mostrar('telaConfig')">⚙️ Configurar banco (Supabase) e GitHub</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="telaConfig" class="">
+    <div class="card">
+      <h2>⚙️ Configuração do banco gratuito (Supabase)</h2>
+      <p class="sub">Sem configurar, o app funciona em <b>modo teste local</b> (só neste aparelho). Com o Supabase, Adm e entregador veem os mesmos pedidos em tempo real, cada um no seu celular. A configuração fica salva só neste aparelho — nenhuma chave vem embutida na página.</p>
+      <label for="cfgUrl">URL do projeto Supabase</label>
+      <input id="cfgUrl" placeholder="https://xxxxxxxx.supabase.co">
+      <label for="cfgKey">Chave pública (Publishable key)</label>
+      <input id="cfgKey" placeholder="sb_publishable_...">
+      <div class="linha-btns">
+        <button class="btn-azul" style="flex:2" onclick="salvarConfig()">Salvar e testar conexão</button>
+        <button class="btn-ghost" onclick="limparConfig()">Usar modo teste</button>
+      </div>
+      <p class="sub" id="cfgStatus" style="margin-top:10px">✅ Conectado! Pedidos sincronizando.</p>
+      <label for="cfgCodigo">Código de acesso da equipe (o Adm copia e manda; o entregador cola aqui)</label>
+      <textarea id="cfgCodigo" rows="3" placeholder="Cole aqui o código que o Adm te mandou e toque em Aplicar"></textarea>
+      <div class="linha-btns">
+        <button class="btn-claro" onclick="copiarCodigo()">📋 Copiar meu código</button>
+        <button class="btn-ghost" onclick="aplicarCodigo()">Aplicar código colado</button>
+      </div>
+      <div class="aviso">🔒 <b>Segurança honesta:</b> o PIN é simples, só para separar as telas. Quem tiver o link + o código da equipe consegue ver os pedidos. Mande só para quem trabalha com você, nunca poste em grupo público.</div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Passo a passo do Supabase (uma vez só, ~10 min)</h2>
+      <ol class="passos">
+        <li>Entre em <b>supabase.com</b> e crie uma conta grátis. Clique em <b>New project</b>, dê o nome <code>king-ventura</code> e crie uma senha de banco (guarde ela).</li>
+        <li>No menu esquerdo, abra <b>SQL Editor</b>, toque em <b>New query</b>, cole o código abaixo e clique em <b>Run</b>. Isso cria a tabela de pedidos.</li>
+        <li>No menu, abra <b>Project Settings → API Keys</b>. Copie a <b>Project URL</b> e a <b>Publishable key</b> (começa com <code>sb_publishable_</code>). Em projetos antigos ela se chama <b>anon public</b> e começa com <code>eyJ</code> — as duas funcionam aqui. Nunca copie a <b>Secret key</b>.</li>
+        <li>Cole os dois nos campos acima e toque em <b>Salvar e testar conexão</b>. Se ficar verde, está no ar! 🎉</li>
+        <li>Toque em <b>Copiar meu código</b> e mande no WhatsApp do entregador. Ele abre esta página, entra em ⚙️ Configurar, cola o código e toca em <b>Aplicar</b>.</li>
+      </ol>
+      <pre id="sqlTexto">create table if not exists pedidos (
+  id bigint generated always as identity primary key,
+  created_at timestamptz default now(),
+  cliente text, telefone text, endereco text,
+  bairro text, itens text, valor numeric,
+  pagamento text, status text default 'preparando',
+  entregador text default '', aceito boolean default false
+);
+alter table pedidos enable row level security;
+drop policy if exists "equipe le" on pedidos;
+create policy "equipe le" on pedidos for select using (true);
+drop policy if exists "equipe cria" on pedidos;
+create policy "equipe cria" on pedidos for insert with check (true);
+drop policy if exists "equipe atualiza" on pedidos;
+create policy "equipe atualiza" on pedidos for update using (true);
+drop policy if exists "equipe apaga" on pedidos;
+create policy "equipe apaga" on pedidos for delete using (true);</pre>
+      <p class="sub" style="margin-top:8px">O código termina em <code>delete using (true);</code> — se ao colar no Supabase aparecer um <code>)</code> sozinho numa linha depois dessa, apague essa linha antes de tocar em <b>Run</b>.</p>
+      <div class="linha-btns"><button class="btn-claro" onclick="copiarSql()">📋 Copiar o SQL</button></div>
+    </div>
+
+    <div class="card">
+      <h2>🌐 Colocar no GitHub Pages (link próprio)</h2>
+      <ol class="passos">
+        <li>Toque no botão abaixo para baixar esta página como <code>index.html</code>.</li>
+        <li>No GitHub, crie um repositório novo (ex.: <code>king-ventura-entregas</code>) e envie o arquivo <code>index.html</code> (Add file → Upload files).</li>
+        <li>No repositório, vá em <b>Settings → Pages</b>, em <i>Branch</i> escolha <b>main</b> e salve. Em 1–2 minutos o link aparece ali.</li>
+        <li>Mande esse link + o código da equipe para o entregador. Pronto: cada um no seu celular, pedidos sincronizando. 🏍️</li>
+      </ol>
+      <div class="linha-btns"><button class="btn-azul" onclick="baixarPagina()">⬇️ Baixar esta página (index.html)</button></div>
+      <p class="sub" style="margin-top:8px">A logo aparece se você também enviar a pasta <code>assets</code> com a imagem; sem ela, entra a coroa 👑 no lugar — funciona do mesmo jeito.</p>
+      <div class="linha-btns"><button class="btn-ghost" onclick="voltar()">← Voltar</button></div>
+    </div>
+  </section>
+
+  <section id="telaAdm" class="oculto">
+    <div class="topbar"><span class="quem" id="admQuem">👑 Reinaldo.ventura (Adm)</span>
+      <span><button class="btn-ghost btn-mini" onclick="mostrar('telaConfig')">⚙️ Config</button>
+      <button class="btn-ghost btn-mini" onclick="sair()">Sair</button></span></div>
+    <div class="card">
+      <h2>🍕 Novo pedido</h2>
+      <div class="grid2">
+        <div><label>Cliente *</label><input id="pCliente" placeholder="Nome do cliente"></div>
+        <div><label>Telefone / WhatsApp</label><input id="pTelefone" inputmode="tel" placeholder="(67) 9...."></div>
+      </div>
+      <label>Endereço (rua, número, referência)</label>
+      <input id="pEndereco" placeholder="Rua..., nº..., perto de...">
+      <div class="grid2">
+        <div><label>Bairro</label><input id="pBairro" placeholder="Ex.: Tarumã"></div>
+        <div><label>Entregador (nome; vazio = quem aceitar)</label><input id="pEntregador" placeholder="Quem vai entregar"></div>
+      </div>
+      <label>Itens do pedido</label>
+      <textarea id="pItens" rows="2" placeholder="Ex.: 1 Grande calabresa + Coca 2L"></textarea>
+      <div class="grid2">
+        <div><label>Valor total (R$)</label><input id="pValor" inputmode="decimal" placeholder="Ex.: 45,00"></div>
+        <div><label>Pagamento</label>
+          <select id="pPagamento">
+            <option value="Pix">Pix</option><option value="Cartão">Cartão</option>
+            <option value="Dinheiro">Dinheiro</option><option value="Já pago">Já pago</option>
+          </select></div>
+      </div>
+      <div style="height:14px"></div>
+      <button class="btn-azul" onclick="lancarPedido()">Lançar pedido → preparando</button>
+    </div>
+    <div class="card">
+      <h2>💰 Fechamento de hoje</h2>
+      <div class="resumo" id="fechamento"></div>
+      <p class="sub" id="fechamentoDetalhe" style="margin-top:10px"></p>
+    </div>
+    <div id="listaAdm"></div>
+  </section>
+
+  <section id="telaEnt" class="oculto">
+    <div class="topbar"><span class="quem" id="entQuem"></span>
+      <span><button class="btn-ghost btn-mini" onclick="mostrar('telaConfig')">⚙️ Config</button>
+      <button class="btn-ghost btn-mini" onclick="sair()">Sair</button></span></div>
+    <div class="card">
+      <h2>🏍️ Meus ganhos de hoje</h2>
+      <div class="resumo" id="ganhosEnt"></div>
+      <p class="sub" style="margin-top:8px">Você ganha <b>R$ 3,00 por entrega concluída</b>. Mantenha esta tela aberta para ouvir o alerta de pedido novo.</p>
+    </div>
+    <div id="listaEnt"></div>
+  </section>
+</div>
+
+<script>
+var TAXA_ENTREGADOR = 3;
+var perfilSel = 'adm', usuario = null, pedidos = [], timer = null, idsConhecidos = null, audioCtx = null;
+var ROTULO = {preparando:'Preparando', pronto:'Pronto', saiu:'Saiu p/ entrega', entregue:'Entregue'};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dinheiro(v){return 'R$ ' + Number(v||0).toFixed(2).replace('.',',')}
+function ehHoje(d){var x=new Date(d),h=new Date();return x.getDate()===h.getDate()&&x.getMonth()===h.getMonth()&&x.getFullYear()===h.getFullYear()}
+function hora(d){var x=new Date(d);return ('0'+x.getHours()).slice(-2)+':'+('0'+x.getMinutes()).slice(-2)}
+function mesmoNome(a,b){return String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase()}
+
+function config(){try{return JSON.parse(localStorage.getItem('kv_cfg')||'null')}catch(e){return null}}
+function online(){var c=config();return !!(c&&c.url&&c.key)}
+function faixa(msg,classe){var f=$('faixaModo');f.textContent=msg;f.className='modo '+classe}
+function atualizarFaixa(){
+  if(online()) faixa('🟢 ONLINE — pedidos sincronizando entre os celulares (Supabase)','online');
+  else faixa('🧪 MODO TESTE LOCAL — funciona só neste aparelho. Configure o Supabase em ⚙️ para sincronizar com o entregador.','teste');
+}
+function alert2(m){var f=$('faixaModo');var old=f.textContent,cls=f.className;faixa(m,'online');window.scrollTo(0,0);setTimeout(function(){f.textContent=old;f.className=cls},4000)}
+
+function salvarConfig(){
+  var url=$('cfgUrl').value.trim().replace(/\/+$/,''), key=$('cfgKey').value.replace(/\s+/g,'');
+  if(!url||!key){$('cfgStatus').textContent='Cole a URL e a chave pública primeiro.';return}
+  localStorage.setItem('kv_cfg',JSON.stringify({url:url,key:key}));
+  $('cfgStatus').textContent='Testando conexão…';
+  buscarPedidos().then(function(){ $('cfgStatus').textContent='✅ Conectado! Pedidos sincronizando.'; atualizarFaixa(); render(); })
+  .catch(function(e){ $('cfgStatus').textContent='❌ Não conectou ('+e.message+'). Confira a URL, se a chave é a Publishable (sb_publishable_...) e se você rodou o SQL.'; });
+}
+function limparConfig(){localStorage.removeItem('kv_cfg');$('cfgUrl').value='';$('cfgKey').value='';$('cfgStatus').textContent='Modo teste local ativado.';atualizarFaixa();buscarPedidos().then(render)}
+function copiarCodigo(){
+  var c=config(); if(!c){alert2('Configure e salve o Supabase primeiro, depois copie o código.');return}
+  copiarTexto(btoa(JSON.stringify(c)),'Código copiado! Mande no WhatsApp do entregador.');
+}
+function aplicarCodigo(){
+  try{var c=JSON.parse(atob($('cfgCodigo').value.trim()));
+    if(!c.url||!c.key) throw new Error('x');
+    localStorage.setItem('kv_cfg',JSON.stringify(c));
+    $('cfgUrl').value=c.url;$('cfgKey').value=c.key;atualizarFaixa();
+    $('cfgStatus').textContent='✅ Código aplicado! Testando…';
+    buscarPedidos().then(function(){$('cfgStatus').textContent='✅ Conectado com a King Ventura! Pode voltar e entrar.';render()})
+      .catch(function(e){$('cfgStatus').textContent='❌ Não conectou ('+e.message+').'});
+  }catch(e){$('cfgStatus').textContent='Código inválido — confira se colou inteiro.'}
+}
+function copiarTexto(txt,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert2(msg)},function(){alert2('Não consegui copiar automaticamente — selecione e copie na mão.')})}
+  else alert2('Copie manualmente o texto da tela.');
+}
+function copiarSql(){
+  var sql=$('sqlTexto').textContent.trim();
+  sql=sql.replace(/(\n\s*\)\s*)+$/,'');
+  copiarTexto(sql,'SQL copiado! Cole no SQL Editor do Supabase e toque em Run.');
+}
+function baixarPagina(){
+  var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+
+function api(metodo,caminho,corpo){
+  var c=config();
+  var chave=String(c.key||'').replace(/\s+/g,'');
+  var cabecalhos={'apikey':chave,'Content-Type':'application/json','Prefer':'return=representation'};
+  // Chave nova (sb_publishable_...) NÃO é um token JWT: se for no Authorization, o Supabase responde 401.
+  // Ela vai só no apikey. A chave anon antiga (eyJ...) continua indo nos dois, como antes.
+  if(chave.indexOf('sb_publishable_')!==0) cabecalhos['Authorization']='Bearer '+chave;
+  return fetch(c.url+'/rest/v1/'+caminho,{method:metodo,headers:cabecalhos,body:corpo?JSON.stringify(corpo):undefined})
+  .then(function(r){if(!r.ok)throw new Error('erro '+r.status);return r.status===204?[]:r.json()});
+}
+function locais(){try{return JSON.parse(localStorage.getItem('kv_pedidos')||'[]')}catch(e){return[]}}
+function salvarLocais(p){localStorage.setItem('kv_pedidos',JSON.stringify(p))}
+function buscarPedidos(){
+  if(online()) return api('GET','pedidos?select=*&order=created_at.desc&limit=200').then(function(p){pedidos=p;return p});
+  pedidos=locais(); return Promise.resolve(pedidos);
+}
+function criarPedido(d){
+  if(online()) return api('POST','pedidos',d);
+  d.id=Date.now();d.created_at=new Date().toISOString();
+  var p=locais();p.unshift(d);salvarLocais(p);return Promise.resolve([d]);
+}
+function atualizarPedido(id,campos){
+  if(online()) return api('PATCH','pedidos?id=eq.'+id,campos);
+  var p=locais();p.forEach(function(x){if(String(x.id)===String(id))Object.assign(x,campos)});salvarLocais(p);return Promise.resolve(p);
+}
+function apagarPedido(id){
+  if(online()) return api('DELETE','pedidos?id=eq.'+id);
+  salvarLocais(locais().filter(function(x){return String(x.id)!==String(id)}));return Promise.resolve([]);
+}
+function recarregar(){return buscarPedidos().then(render).catch(function(e){faixa('⚠️ Sem conexão com o banco ('+e.message+'). Tentando de novo…','erro')})}
+
+function selPerfil(p){perfilSel=p;$('perfilAdm').classList.toggle('sel',p==='adm');$('perfilEnt').classList.toggle('sel',p==='entregador');dicaPin()}
+function dicaPin(){
+  $('dicaPin').textContent = (perfilSel==='adm'&&!localStorage.getItem('kv_pin_adm'))
+    ? 'Primeira vez como Adm neste aparelho: o PIN que você digitar fica sendo o seu PIN de Adm aqui.' : '';
+}
+function entrar(){
+  var nome=$('loginNome').value.trim(), pin=$('loginPin').value.trim();
+  if(!nome){alert2('Digite seu nome.');return}
+  if(!/^\d{4}$/.test(pin)){alert2('O PIN precisa ter 4 números.');return}
+  if(perfilSel==='adm'){
+    var salvo=localStorage.getItem('kv_pin_adm');
+    if(!salvo) localStorage.setItem('kv_pin_adm',pin);
+    else if(salvo!==pin){alert2('PIN de Adm incorreto neste aparelho.');return}
+  }
+  usuario={nome:nome,perfil:perfilSel};
+  localStorage.setItem('kv_usuario',JSON.stringify(usuario));
+  try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  abrirApp();
+}
+function sair(){usuario=null;localStorage.removeItem('kv_usuario');clearInterval(timer);mostrar('telaLogin');atualizarFaixa()}
+function mostrar(id){
+  ['telaLogin','telaConfig','telaAdm','telaEnt'].forEach(function(t){$(t).classList.toggle('oculto',t!==id)});
+  window.scrollTo(0,0);
+}
+function voltar(){ if(usuario) abrirApp(); else mostrar('telaLogin'); }
+function abrirApp(){
+  idsConhecidos=null;
+  if(usuario.perfil==='adm'){$('admQuem').textContent='👑 '+usuario.nome+' (Adm)';mostrar('telaAdm')}
+  else{$('entQuem').textContent='🏍️ '+usuario.nome;mostrar('telaEnt')}
+  atualizarFaixa(); recarregar();
+  clearInterval(timer);
+  timer=setInterval(recarregar, online()?5000:2500);
+}
+
+function lancarPedido(){
+  var cliente=$('pCliente').value.trim();
+  if(!cliente){alert2('Digite o nome do cliente.');return}
+  var valor=parseFloat(String($('pValor').value).replace(',','.'))||0;
+  criarPedido({cliente:cliente,telefone:$('pTelefone').value.trim(),endereco:$('pEndereco').value.trim(),
+    bairro:$('pBairro').value.trim(),itens:$('pItens').value.trim(),valor:valor,
+    pagamento:$('pPagamento').value,status:'preparando',entregador:$('pEntregador').value.trim(),aceito:false})
+  .then(function(){
+    ['pCliente','pTelefone','pEndereco','pBairro','pItens','pValor'].forEach(function(i){$(i).value=''});
+    alert2('✅ Pedido de '+cliente+' lançado!'); recarregar();
+  }).catch(function(e){alert2('❌ Não salvou ('+e.message+'). Confira a conexão.')});
+}
+function mudarStatus(id,status){atualizarPedido(id,{status:status}).then(recarregar)}
+function excluir(id){atualizarPedido(id,{status:'entregue'});apagarPedido(id).then(recarregar)}
+
+function cartaoPedido(p,botoes){
+  var tel=String(p.telefone||'').replace(/\D/g,'');
+  var whats = tel ? '<a class="btnlink" style="background:#25d366;color:#04160b" target="_blank" rel="noopener" href="https://wa.me/'+(tel.length<=11?'55'+tel:tel)+'">💬 WhatsApp</a>' : '';
+  var destino=encodeURIComponent(((p.endereco||'')+', '+(p.bairro||'')+', Campo Grande MS'));
+  var rota='<a class="btnlink" style="background:var(--azul);color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+destino+'">🗺️ Maps</a>'
+         + '<a class="btnlink" style="background:#33ccff;color:#04222e" target="_blank" rel="noopener" href="https://waze.com/ul?q='+destino+'&navigate=yes">🚗 Waze</a>';
+  return '<div class="pedido '+esc(p.status)+'">'
+    + '<div class="cab"><span class="nome">'+esc(p.cliente)+'</span><span class="badge b-'+esc(p.status)+'">'+esc(ROTULO[p.status]||p.status)+'</span></div>'
+    + (p.itens?'<p>🍕 <b>'+esc(p.itens)+'</b></p>':'')
+    + '<p>📍 '+esc(p.endereco||'—')+(p.bairro?' — <b>'+esc(p.bairro)+'</b>':'')+'</p>'
+    + '<p>🕐 '+hora(p.created_at)+' &nbsp;·&nbsp; <span class="valor">'+dinheiro(p.valor)+'</span> &nbsp;·&nbsp; '+esc(p.pagamento||'')+'</p>'
+    + (p.entregador?'<p>🏍️ Entregador: <b>'+esc(p.entregador)+'</b>'+(p.aceito?' ✅ aceitou':' ⏳ aguardando aceite')+'</p>':'<p>🏍️ Sem entregador ainda</p>')
+    + '<div class="linha-btns">'+rota+whats+'</div>'
+    + botoes + '</div>';
+}
+
+function renderAdm(){
+  var hojePedidos=pedidos.filter(function(p){return ehHoje(p.created_at)});
+  var entregues=hojePedidos.filter(function(p){return p.status==='entregue'});
+  var vendas=entregues.reduce(function(s,p){return s+Number(p.valor||0)},0);
+  var porEnt={};
+  entregues.forEach(function(p){var n=(p.entregador||'sem nome').trim()||'sem nome';porEnt[n]=(porEnt[n]||0)+1});
+  $('fechamento').innerHTML =
+      '<div class="box"><div class="num">'+hojePedidos.length+'</div><div class="rot">pedidos hoje</div></div>'
+    + '<div class="box"><div class="num">'+entregues.length+'</div><div class="rot">entregues</div></div>'
+    + '<div class="box"><div class="num">'+dinheiro(vendas)+'</div><div class="rot">vendas entregues</div></div>'
+    + '<div class="box"><div class="num">'+dinheiro(entregues.length*TAXA_ENTREGADOR)+'</div><div class="rot">pagar entregador(es)</div></div>';
+  var det=Object.keys(porEnt).map(function(n){return '🏍️ <b>'+esc(n)+'</b>: '+porEnt[n]+' entrega(s) × '+dinheiro(TAXA_ENTREGADOR)+' = <b>'+dinheiro(porEnt[n]*TAXA_ENTREGADOR)+'</b>'}).join('<br>');
+  var pags={};entregues.forEach(function(p){pags[p.pagamento]=(pags[p.pagamento]||0)+Number(p.valor||0)});
+  var detPag=Object.keys(pags).map(function(k){return esc(k)+': '+dinheiro(pags[k])}).join(' · ');
+  $('fechamentoDetalhe').innerHTML=(det||'Nenhuma entrega concluída hoje ainda.')+(detPag?'<br>💳 '+detPag:'');
+
+  var ordem=['preparando','pronto','saiu','entregue'], html='';
+  ordem.forEach(function(st){
+    var lista=hojePedidos.filter(function(p){return p.status===st});
+    if(!lista.length) return;
+    html+='<h3 class="grupo">'+ROTULO[st]+' ('+lista.length+')</h3>';
+    lista.forEach(function(p){
+      var b='<div class="linha-btns">';
+      if(st==='preparando') b+='<button class="btn-claro" onclick="mudarStatus('+p.id+',\'pronto\')">✅ Marcar pronto</button>';
+      if(st==='pronto') b+='<button class="btn-claro" onclick="mudarStatus('+p.id+',\'saiu\')">🏍️ Saiu p/ entrega</button>';
+      if(st==='saiu') b+='<button class="btn-ok" onclick="mudarStatus('+p.id+',\'entregue\')">✔️ Entregue</button>';
+      if(st!=='entregue') b+='<button class="btn-ghost" onclick="excluir('+p.id+')">Cancelar</button>';
+      b+='</div>';
+      html+=cartaoPedido(p,b);
+    });
+  });
+  $('listaAdm').innerHTML=html||'<div class="vazio">Nenhum pedido hoje ainda. Lance o primeiro aí em cima 🍕</div>';
+}
+
+function beep(){
+  if(!audioCtx) return;
+  try{audioCtx.resume();
+    [0,0.25,0.5].forEach(function(t){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.25,audioCtx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+t+0.22);
+      o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+0.24);
+    });
+  }catch(e){}
+  if(navigator.vibrate) navigator.vibrate([300,120,300,120,500]);
+}
+
+function renderEnt(){
+  var minhas=pedidos.filter(function(p){return ehHoje(p.created_at)&&mesmoNome(p.entregador,usuario.nome)});
+  var disponiveis=pedidos.filter(function(p){return ehHoje(p.created_at)&&!String(p.entregador||'').trim()&&p.status!=='entregue'});
+  var feitas=minhas.filter(function(p){return p.status==='entregue'}).length;
+  var pendentes=minhas.filter(function(p){return p.status!=='entregue'}).length;
+  $('ganhosEnt').innerHTML =
+      '<div class="box"><div class="num">'+feitas+'</div><div class="rot">entregas feitas</div></div>'
+    + '<div class="box"><div class="num">'+dinheiro(feitas*TAXA_ENTREGADOR)+'</div><div class="rot">ganho hoje</div></div>'
+    + '<div class="box"><div class="num">'+pendentes+'</div><div class="rot">a entregar</div></div>';
+
+  var ativos=minhas.concat(disponiveis).filter(function(p){return p.status!=='entregue'});
+  var ids=ativos.map(function(p){return String(p.id)});
+  if(idsConhecidos!==null){
+    var novos=ids.filter(function(id){return idsConhecidos.indexOf(id)<0});
+    if(novos.length){beep();$('alertaNovo').style.display='block';setTimeout(function(){$('alertaNovo').style.display='none'},12000)}
+  }
+  idsConhecidos=ids;
+
+  var html='';
+  if(disponiveis.length){
+    html+='<h3 class="grupo">🔔 Disponíveis — aceite para pegar</h3>';
+    disponiveis.forEach(function(p){
+      html+=cartaoPedido(p,'<div class="linha-btns"><button class="btn-ok" onclick="aceitar('+p.id+')">✋ Aceitar esta entrega</button></div>');
+    });
+  }
+  var minhasAtivas=minhas.filter(function(p){return p.status!=='entregue'});
+  if(minhasAtivas.length){
+    html+='<h3 class="grupo">🏍️ Minhas entregas</h3>';
+    minhasAtivas.forEach(function(p){
+      var b='<div class="linha-btns">';
+      if(!p.aceito) b+='<button class="btn-ok" onclick="aceitar('+p.id+')">✋ Aceitar</button>';
+      else if(p.status!=='saiu') b+='<button class="btn-claro" onclick="mudarStatus('+p.id+',\'saiu\')">🏍️ Saí para entregar</button>';
+      else b+='<button class="btn-ok" onclick="mudarStatus('+p.id+',\'entregue\')">✔️ Entreguei!</button>';
+      b+='</div>';
+      html+=cartaoPedido(p,b);
+    });
+  }
+  var minhasFeitas=minhas.filter(function(p){return p.status==='entregue'});
+  if(minhasFeitas.length){
+    html+='<h3 class="grupo">✅ Já entregues hoje ('+minhasFeitas.length+')</h3>';
+    minhasFeitas.forEach(function(p){html+=cartaoPedido(p,'')});
+  }
+  $('listaEnt').innerHTML=html||'<div class="vazio">Nenhuma entrega para você ainda.<br>Quando cair pedido, toca o alerta aqui 🔔</div>';
+}
+function aceitar(id){atualizarPedido(id,{entregador:usuario.nome,aceito:true}).then(recarregar)}
+
+function render(){
+  if(!usuario) return;
+  if(usuario.perfil==='adm'&&!$('telaAdm').classList.contains('oculto')) renderAdm();
+  if(usuario.perfil==='entregador'&&!$('telaEnt').classList.contains('oculto')) renderEnt();
+}
+
+(function init(){
+  var c=config();
+  if(c){$('cfgUrl').value=c.url;$('cfgKey').value=c.key}
+  atualizarFaixa(); dicaPin();
+  try{var u=JSON.parse(localStorage.getItem('kv_usuario')||'null');
+    if(u&&u.nome){usuario=u;$('loginNome').value=u.nome;selPerfil(u.perfil);abrirApp()}
+  }catch(e){}
+})();
+</script>
+
+
+</body></html>
