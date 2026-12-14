@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="--safe-area-inset-top: 0.0px; --safe-area-inset-bottom: 48.0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px; --app-safe-area-inset-bottom: 48.0px; --twsa-safe-area-inset-top: 0.0px; --twsa-safe-area-inset-bottom: 48.0px; --twsa-safe-area-inset-left: 0px; --twsa-safe-area-inset-right: 0px;"><head><style>:root{--header-height:0px;--bottom-padding:48px}body{padding-top:var(--header-height,0)}</style><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/logo-king-ventura.webp">
+<link rel="apple-touch-icon" href="assets/logo-king-ventura.webp">
+<meta name="theme-color" content="#0a0f16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="King Ventura">
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;King Ventura Entregas&quot;,&quot;short_name&quot;:&quot;King Ventura&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0a0f16&quot;,&quot;theme_color&quot;:&quot;#0a0f16&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;assets/logo-king-ventura.webp&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/webp&quot;}]}">
+<title>King Ventura Entregas Online</title>
+<meta name="color-scheme" content="dark">
+<style>
+:root{--azul:#0b6fd6;--azul2:#084a8f;--preto:#0a0f16;--card:#121b28;--card2:#182636;--linha:#24384f;--txt:#f2f7fc;--mut:#9db4c9;--ok:#2fbf71;--amarelo:#f5b921;--vermelho:#e5484d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--preto);color:var(--txt);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:700}
+input,select,textarea{font:inherit;width:100%;background:#0d1622;color:var(--txt);border:1.5px solid var(--linha);border-radius:12px;padding:12px;min-height:48px}
+label{font-size:.85rem;color:var(--mut);font-weight:600;display:block;margin:12px 0 5px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+header.top{background:linear-gradient(90deg,var(--azul2),var(--azul) 55%,#0a0f16);padding:16px 14px 14px;text-align:center;border-bottom:4px solid #fff}
+header.top img{width:86px;height:86px;object-fit:contain;border-radius:50%;background:#fff;padding:4px}
+.coroa{font-size:3rem;line-height:1}
+header.top h1{font-size:1.45rem;letter-spacing:.02em;margin-top:6px}
+.slogan{font-style:italic;color:#dbeafe;font-size:.95rem}
+.modo{position:sticky;top:0;z-index:60;margin:0;padding:11px 14px;border-radius:0;font-weight:800;text-align:center;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.online-topo{margin:10px 0 4px}
+.online-topo .sub{text-align:center;margin-top:6px}
+#btnOnline{width:100%;font-size:1.05rem;padding:15px 16px;border-radius:14px}
+.modo.teste{background:#3a2c05;color:#ffd76a;border:1.5px dashed var(--amarelo)}
+.modo.online{background:#06351f;color:#7ee2ae;border:1.5px solid var(--ok)}
+.modo.erro{background:#3d0d10;color:#ff9a9e;border:1.5px solid var(--vermelho)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin:14px 0}
+.card h2{font-size:1.12rem;margin-bottom:6px}
+.sub{color:var(--mut);font-size:.9rem;line-height:1.45}
+.perfis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.perfil{background:var(--card2);color:var(--txt);border:2px solid var(--linha);padding:22px 10px;font-size:1.1rem;border-radius:16px}
+.perfil small{display:block;font-weight:400;color:var(--mut);font-size:.8rem;margin-top:4px}
+.perfil.sel{border-color:var(--azul);background:#0e2c4d}
+.btn-azul{background:var(--azul);color:#fff;width:100%}
+.btn-ok{background:var(--ok);color:#04160b}
+.btn-claro{background:#fff;color:#0a0f16}
+.btn-ghost{background:transparent;color:var(--mut);border:1.5px solid var(--linha)}
+.btn-vermelho{background:var(--vermelho);color:#fff}
+.btn-mini{min-height:40px;padding:8px 12px;font-size:.88rem}
+.linha-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.linha-btns button{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.pedido{background:var(--card);border:1px solid var(--linha);border-left:6px solid var(--azul);border-radius:14px;padding:14px;margin:10px 0}
+.pedido.recebido{border-left-color:#8fc6ff}
+.pedido.pronto{border-left-color:var(--amarelo)}
+.pedido.saiu{border-left-color:#b07fe8}
+.pedido.entregue{border-left-color:var(--ok);opacity:.8}
+.pedido.cancelado{border-left-color:var(--vermelho);opacity:.55}
+.pedido .cab{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pedido .nome{font-weight:800;font-size:1.05rem}
+.badge{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.b-recebido{background:#0e2c4d;color:#8fc6ff}.b-preparando{background:#123a63;color:#bcd7f2}.b-pronto{background:#3a2c05;color:#ffd76a}.b-saiu{background:#2c1845;color:#cfa9ff}.b-entregue{background:#06351f;color:#7ee2ae}.b-cancelado{background:#3d0d10;color:#ff9a9e}
+.pedido p{color:var(--mut);font-size:.92rem;line-height:1.5;margin-top:3px}
+.pedido p b{color:var(--txt)}
+.valor{font-size:1.15rem;font-weight:800;color:#7ee2ae}
+h3.grupo{margin:20px 0 4px;font-size:1rem;color:#bcd7f2}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.resumo .box{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.resumo .num{font-size:1.4rem;font-weight:800}
+.resumo .rot{font-size:.78rem;color:var(--mut)}
+ol.passos{margin:10px 0 10px 20px;line-height:1.65;font-size:.95rem}
+ol.passos li{margin-bottom:8px}
+code{background:#0d1622;border:1px solid var(--linha);border-radius:6px;padding:1px 6px;font-size:.85em;word-break:break-all}
+pre{background:#0d1622;border:1px solid var(--linha);border-radius:12px;padding:12px;overflow-x:auto;font-size:.78rem;line-height:1.5}
+.aviso{background:#2c1845;border:1px solid #6b4fa1;border-radius:12px;padding:12px;font-size:.9rem;line-height:1.5;margin-top:10px}
+.alerta-caixa{background:#3a2c05;border:1.5px solid var(--amarelo);color:#ffd76a;border-radius:12px;padding:11px 12px;font-size:.9rem;line-height:1.5;margin-top:10px;font-weight:600}
+.alerta-caixa.vermelha{background:#3d0d10;border-color:var(--vermelho);color:#ff9a9e}
+#alertaNovo{display:none;background:var(--amarelo);color:#241a00;font-weight:800;text-align:center;padding:14px;border-radius:14px;margin:12px 0;font-size:1.05rem;animation:pulsa .6s infinite alternate}
+@keyframes pulsa{from{transform:scale(1)}to{transform:scale(1.02)}}
+@media(prefers-reduced-motion:reduce){#alertaNovo{animation:none}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.topbar .quem{font-weight:800}
+.oculto{display:none!important}
+.vazio{text-align:center;color:var(--mut);padding:26px 10px}
+a.btnlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;min-height:44px;padding:10px 14px;font-weight:700;flex:1;text-align:center}
+.trilha{display:flex;gap:2px;margin:10px 0 4px}
+.trilha .etapa{flex:1;text-align:center;font-size:.62rem;color:var(--mut);font-weight:700;line-height:1.25}
+.trilha .etapa .ponto{display:block;width:14px;height:14px;border-radius:50%;background:#24384f;margin:0 auto 3px;border:2px solid #3a5878}
+.trilha .etapa.feita{color:#8fc6ff}
+.trilha .etapa.feita .ponto{background:var(--azul);border-color:var(--azul)}
+.trilha .etapa.atual{color:#ffd76a}
+.trilha .etapa.atual .ponto{background:var(--amarelo);border-color:#fff;box-shadow:0 0 0 3px rgba(245,185,33,.35)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--mut);border:1px solid var(--linha)}
+.chip.atencao{background:#3a2c05;color:#ffd76a;border-color:var(--amarelo)}
+.chip.perigo{background:#3d0d10;color:#ff9a9e;border-color:var(--vermelho)}
+.chip.boa{background:#06351f;color:#7ee2ae;border-color:var(--ok)}
+.painel-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:14px 0 4px}
+.painel-status button{background:var(--card);border:1.5px solid var(--linha);color:var(--txt);padding:10px 6px;border-radius:14px}
+.painel-status button.sel{border-color:var(--amarelo);background:#241a00}
+.painel-status .num{display:block;font-size:1.35rem;font-weight:800}
+.painel-status .rot{font-size:.72rem;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.abas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.aba{background:var(--card2);color:var(--mut);border:2px solid var(--linha);padding:13px 8px;font-size:1rem;border-radius:14px;position:relative}
+.aba.sel{color:#fff;border-color:var(--azul);background:#0e2c4d}
+.aba .selo{position:absolute;top:-7px;right:-4px;background:var(--vermelho);color:#fff;font-size:.72rem;font-weight:800;border-radius:99px;padding:2px 8px}
+.sos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}
+.sos-grid a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:12px;min-height:48px;padding:10px 8px;font-weight:800;background:#3d0d10;color:#ffb3b6;border:1.5px solid var(--vermelho)}
+.sos-grid a.ajuda{background:var(--card2);color:var(--txt);border-color:var(--linha)}
+.moto-item{background:var(--card2);border:1px solid var(--linha);border-radius:14px;padding:12px;margin-top:10px}
+.moto-item .cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.moto-item .titulo{font-weight:800}
+.codigo-entrega{font-size:1.5rem;font-weight:800;letter-spacing:.35em;color:#ffd76a}
+input.codigo-input{text-align:center;font-size:1.3rem;font-weight:800;letter-spacing:.4em}
+.linha-acerto{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.linha-acerto input{flex:1;min-width:110px}
+.linha-acerto button{flex:0 0 auto}
+</style>
+</head>
+<body>
+<div id="faixaModo" class="modo online">🟢 ONLINE — pedidos sincronizando entre os celulares</div>
+<header class="top">
+  <img src="assets/logo-king-ventura.webp" alt="Logo King Ventura" onerror="this.outerHTML='&lt;div class=&quot;coroa&quot;&gt;👑&lt;/div&gt;'">
+  <h1>King Ventura Entregas</h1>
+  <div class="slogan">“Aqui, quem entrega também é rei”</div>
+</header>
+<div class="wrap">
+  <div id="alertaNovo">🔔 PEDIDO NOVO! Olha a lista abaixo 👇</div>
+
+  <section id="telaLogin" class="oculto">
+    <div class="card">
+      <h2>Quem está entrando?</h2>
+      <p class="sub">Escolha o perfil, digite seu nome e um PIN de 4 números. O entregador vê só as entregas dele e os ganhos — nada de gestão.</p>
+      <div class="perfis">
+        <button class="perfil sel" id="perfilAdm" onclick="selPerfil('adm')">👑 Adm<small>lança e acompanha pedidos</small></button>
+        <button class="perfil" id="perfilEnt" onclick="selPerfil('entregador')">🏍️ Entregador<small>só minhas entregas</small></button>
+      </div>
+      <label for="loginNome">Seu nome</label>
+      <input id="loginNome" placeholder="Ex.: Reinaldo" autocomplete="name">
+      <label for="loginPin">PIN (4 números)</label>
+      <input id="loginPin" inputmode="numeric" maxlength="4" placeholder="••••" type="password">
+      <p class="sub" id="dicaPin" style="margin-top:8px"></p>
+      <div id="caixaCodigoEnt" class="oculto">
+        <label for="codigoEnt">Código da equipe (o Adm te mandou no WhatsApp)</label>
+        <textarea id="codigoEnt" rows="2" placeholder="Cole o código aqui"></textarea>
+        <div class="linha-btns"><button class="btn-claro" onclick="aplicarCodigoEnt()">Aplicar código</button></div>
+        <p class="sub" id="codigoEntStatus" style="margin-top:8px"></p>
+      </div>
+      <div style="height:14px"></div>
+      <button class="btn-azul" onclick="entrar()">Entrar</button>
+      <div class="linha-btns">
+        <button class="btn-ghost" id="btnConfigLogin" onclick="mostrar('telaConfig')">⚙️ Configurar banco (Supabase) e GitHub</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="telaConfig" class="">
+    <div class="card">
+      <h2>⚙️ Configuração do banco gratuito (Supabase)</h2>
+      <p class="sub">Sem configurar, o app funciona em <b>modo teste local</b> (só neste aparelho). Com o Supabase, Adm e entregador veem os mesmos pedidos em tempo real, cada um no seu celular. A configuração fica salva só neste aparelho — nenhuma chave vem embutida na página.</p>
+      <label for="cfgUrl">URL do projeto Supabase</label>
+      <input id="cfgUrl" placeholder="https://xxxxxxxx.supabase.co">
+      <label for="cfgKey">Chave pública (Publishable key)</label>
+      <input id="cfgKey" placeholder="sb_publishable_...">
+      <div class="linha-btns">
+        <button class="btn-azul" style="flex:2" onclick="salvarConfig()">Salvar e testar conexão</button>
+        <button class="btn-ghost" onclick="limparConfig()">Usar modo teste</button>
+      </div>
+      <p class="sub" id="cfgStatus" style="margin-top:10px"></p>
+      <label for="cfgCodigo">Código de acesso da equipe (o Adm copia e manda; o entregador cola aqui)</label>
+      <textarea id="cfgCodigo" rows="3" placeholder="Cole aqui o código que o Adm te mandou e toque em Aplicar"></textarea>
+      <div class="linha-btns">
+        <button class="btn-claro" onclick="copiarCodigo()">📋 Copiar meu código</button>
+        <button class="btn-ghost" onclick="aplicarCodigo()">Aplicar código colado</button>
+      </div>
+      <div class="aviso">🔒 <b>Segurança honesta:</b> o PIN é simples, só para separar as telas. Quem tiver o link + o código da equipe consegue ver os pedidos. Mande só para quem trabalha com você, nunca poste em grupo público.</div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Passo a passo do Supabase (uma vez só, ~10 min)</h2>
+      <ol class="passos">
+        <li>Entre em <b>supabase.com</b> e crie uma conta grátis. Clique em <b>New project</b>, dê o nome <code>king-ventura</code> e crie uma senha de banco (guarde ela). Se aparecer a caixinha <b>Grant API access to new tables</b>, deixe marcada.</li>
+        <li>No menu esquerdo, abra <b>SQL Editor</b>, toque em <b>New query</b>, cole o código abaixo e clique em <b>Run</b>. Isso cria a tabela de pedidos e libera o acesso do app.</li>
+        <li>No menu, abra <b>Project Settings → API Keys</b>. Copie a <b>Project URL</b> e a chave pública: a <b>Publishable key</b> (<code>sb_publishable_</code>) ou, em <b>View legacy API keys</b>, a <b>anon public</b> (<code>eyJ...</code>) — as duas funcionam aqui. Nunca copie a <b>Secret key</b>.</li>
+        <li>Cole os dois nos campos acima e toque em <b>Salvar e testar conexão</b>. Se ficar verde, está no ar! 🎉</li>
+        <li>Toque em <b>Copiar meu código</b> e mande no WhatsApp privado do entregador. Ele abre o link, escolhe o perfil <b>Entregador</b>, cola o código no campo <b>Código da equipe</b> e toca em <b>Aplicar código</b> — ele não vê configuração nenhuma, e depois de aplicar o campo some.</li>
+      </ol>
+      <pre id="sqlTexto">create table if not exists pedidos (
+  id bigint generated always as identity primary key,
+  created_at timestamptz default now(),
+  cliente text, telefone text, endereco text,
+  bairro text, itens text, valor numeric,
+  pagamento text, status text default 'recebido',
+  entregador text default '', aceito boolean default false
+);
+alter table pedidos enable row level security;
+drop policy if exists "equipe le" on pedidos;
+create policy "equipe le" on pedidos for select using (true);
+drop policy if exists "equipe cria" on pedidos;
+create policy "equipe cria" on pedidos for insert with check (true);
+drop policy if exists "equipe atualiza" on pedidos;
+create policy "equipe atualiza" on pedidos for update using (true);
+drop policy if exists "equipe apaga" on pedidos;
+create policy "equipe apaga" on pedidos for delete using (true);
+grant select, insert, update, delete on table pedidos to anon, authenticated;
+grant usage, select on sequence pedidos_id_seq to anon, authenticated;</pre>
+      <div class="linha-btns"><button class="btn-claro" onclick="copiarSql()">📋 Copiar o SQL</button></div>
+      <p class="sub" style="margin-top:8px">Já configurou antes e está ONLINE? Não precisa rodar o SQL de novo — as melhorias usam a mesma tabela.</p>
+    </div>
+
+    <div class="card">
+      <h2>🌐 Colocar no GitHub Pages (link próprio)</h2>
+      <ol class="passos">
+        <li>Toque no botão abaixo para baixar esta página como <code>index.html</code>.</li>
+        <li>No GitHub, abra o repositório das entregas e envie o arquivo <code>index.html</code> (Add file → Upload files). Se já existir um, o novo substitui o antigo — é assim que você atualiza o app no link do entregador.</li>
+        <li>Em <b>Settings → Pages</b>, deixe <i>Branch</i> em <b>main</b> e pasta <b>/ (root)</b>, e salve. Em 1–2 minutos o link mostra a versão nova.</li>
+        <li>Mande esse link + o código da equipe para o entregador, no WhatsApp privado dele. 🏍️</li>
+      </ol>
+      <div class="linha-btns"><button class="btn-azul" onclick="baixarPagina()">⬇️ Baixar esta página (index.html)</button></div>
+      <p class="sub" style="margin-top:8px">A logo aparece se você também enviar a pasta <code>assets</code> com a imagem; sem ela, entra a coroa 👑 no lugar — funciona do mesmo jeito.</p>
+      <div class="linha-btns"><button class="btn-ghost" onclick="voltar()">← Voltar</button></div>
+    </div>
+  </section>
+
+  <section id="telaAdm" class="oculto">
+    <div class="topbar"><span class="quem" id="admQuem">👑 Reinaldo.ventura (Adm)</span>
+      <span><button class="btn-ghost btn-mini" onclick="mostrar('telaConfig')">⚙️ Config</button>
+      <button class="btn-ghost btn-mini" onclick="sair()">Sair</button></span></div>
+
+    <div class="painel-status" id="painelStatus"><button class="sel" onclick="setFiltro('todos')"><span class="num">1</span><span class="rot">Todos</span></button><button class="" onclick="setFiltro('recebido')"><span class="num">0</span><span class="rot">Recebido</span></button><button class="" onclick="setFiltro('preparando')"><span class="num">0</span><span class="rot">Preparando</span></button><button class="" onclick="setFiltro('pronto')"><span class="num">0</span><span class="rot">Pronto</span></button><button class="" onclick="setFiltro('saiu')"><span class="num">0</span><span class="rot">Saiu</span></button><button class="" onclick="setFiltro('entregue')"><span class="num">1</span><span class="rot">Entregue</span></button><button class="" onclick="setFiltro('cancelado')"><span class="num">0</span><span class="rot">Cancelado</span></button></div>
+
+    <div class="card">
+      <h2>🍕 Novo pedido</h2>
+      <label for="pColar">Colar texto da conversa (WhatsApp) — preenche sozinho</label>
+      <textarea id="pColar" rows="3" placeholder="Cole aqui a conversa com o cliente e toque no botão abaixo. Confira tudo antes de lançar."></textarea>
+      <div class="linha-btns"><button class="btn-claro" onclick="preencherDoTexto()">✨ Preencher com esse texto</button></div>
+      <p class="sub" id="colarAviso" style="margin-top:8px"></p>
+      <div class="grid2">
+        <div><label>Cliente *</label><input id="pCliente" placeholder="Nome do cliente"></div>
+        <div><label>Telefone / WhatsApp</label><input id="pTelefone" inputmode="tel" placeholder="(67) 9...."></div>
+      </div>
+      <label>Endereço (rua, número, referência)</label>
+      <input id="pEndereco" placeholder="Rua..., nº..., perto de...">
+      <div class="grid2">
+        <div><label>Bairro (pode digitar qualquer um)</label><input id="pBairro" list="listaBairros" placeholder="Ex.: Tarumã" oninput="mostrarTaxaBairro()"><datalist id="listaBairros"><option value="Tarumã"></option><option value="Coophavila II"></option><option value="Jardim Pênfigo"></option><option value="Batistão"></option><option value="Ouro Preto"></option><option value="Tijuca"></option><option value="Caiobá"></option><option value="Portal Caiobá"></option><option value="Portal Caiobá II"></option><option value="Centenário"></option><option value="Jardim Tarumã"></option><option value="Lageado"></option><option value="Vila São Jorge da Lagoa"></option><option value="Guanandi II"></option></datalist></div>
+        <div><label>Entregador (nome; vazio = quem aceitar)</label><input id="pEntregador" placeholder="Quem vai entregar"></div>
+      </div>
+      <div id="taxaBairro"></div>
+      <label>Itens do pedido</label>
+      <textarea id="pItens" rows="2" placeholder="Ex.: 1 Grande calabresa + Coca 2L"></textarea>
+      <div class="grid2">
+        <div><label>Valor total (R$)</label><input id="pValor" inputmode="decimal" placeholder="Ex.: 45,00" oninput="avisoDinheiro()"></div>
+        <div><label>Pagamento</label>
+          <select id="pPagamento" onchange="avisoDinheiro()">
+            <option value="Pix">Pix</option><option value="Cartão">Cartão</option>
+            <option value="Dinheiro">Dinheiro</option><option value="Já pago">Já pago</option>
+          </select></div>
+      </div>
+      <div id="alertaDinheiro"></div>
+      <div style="height:14px"></div>
+      <button class="btn-azul" id="btnLancar" onclick="lancarPedido()">Lançar pedido → recebido</button>
+      <div class="linha-btns oculto" id="linhaCancelarEdicao"><button class="btn-ghost" onclick="cancelarEdicao()">Cancelar edição</button></div>
+    </div>
+
+    <div class="card">
+      <h2>💰 Fechamento do dia</h2>
+      <div class="resumo" id="fechamento"><div class="box"><div class="num">1</div><div class="rot">pedidos hoje</div></div><div class="box"><div class="num">1</div><div class="rot">entregues</div></div><div class="box"><div class="num">R$ 35,00</div><div class="rot">vendas entregues</div></div><div class="box"><div class="num">R$ 3,00</div><div class="rot">pagar entregador(es)</div></div></div>
+      <p class="sub" id="fechamentoDetalhe" style="margin-top:10px">💳 Pix: R$ 35,00</p>
+      <h3 class="grupo">🏍️ Entregadores e dinheiro na rua</h3>
+      <div id="painelEntregadores"><div class="moto-item"><div class="cab"><span class="titulo">🏍️ Reinaldo De Oliveira Ventura</span><span class="chip">⏸️ offline</span></div><p class="sub" style="margin-top:6px">1 entrega(s) × R$ 3,00 = <b style="color:var(--txt)">R$ 3,00</b></p><div class="chips"><span class="chip boa">💵 dinheiro na rua: R$ 0,00 / R$ 150,00</span></div></div><div class="moto-item"><div class="cab"><span class="titulo">🏍️ Reinaldo de Oliveira Ventura</span><span class="chip">⏸️ offline</span></div><p class="sub" style="margin-top:6px">1 entrega(s) × R$ 3,00 = <b style="color:var(--txt)">R$ 3,00</b></p><div class="chips"><span class="chip boa">💵 dinheiro na rua: R$ 0,00 / R$ 150,00</span></div></div></div>
+      <div class="linha-btns"><button class="btn-ghost" onclick="exportarCsv()">⬇️ Baixar fechamento (planilha CSV)</button></div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Ajustes da operação</h2>
+      <p class="sub">Vale para todos os celulares da equipe assim que salvar.</p>
+      <div class="grid2">
+        <div><label>Pagar por entrega (R$)</label><input id="ajTaxa" inputmode="decimal"></div>
+        <div><label>Alerta Pix antecipado acima de (R$ em dinheiro)</label><input id="ajLimitePix" inputmode="decimal"></div>
+        <div><label>Limite de dinheiro na rua por entregador (R$)</label><input id="ajLimiteRua" inputmode="decimal"></div>
+        <div><label>Contato de emergência do SOS (nome)</label><input id="ajSosNome" placeholder="Ex.: Reinaldo"></div>
+      </div>
+      <label>Telefone do contato de emergência</label>
+      <input id="ajSosTel" inputmode="tel" placeholder="(67) 9....">
+      <div class="linha-btns"><button class="btn-claro" onclick="salvarAjustes()">Salvar ajustes</button></div>
+    </div>
+
+    <div id="listaAdm"><h3 class="grupo">Entregue (1)</h3><div class="pedido entregue"><div class="cab"><span class="nome">Teste</span><span class="badge b-entregue">Entregue</span></div><div class="trilha"><div class="etapa feita"><span class="ponto"></span>Recebido</div><div class="etapa feita"><span class="ponto"></span>Preparando</div><div class="etapa feita"><span class="ponto"></span>Pronto</div><div class="etapa feita"><span class="ponto"></span>Saiu</div><div class="etapa atual"><span class="ponto"></span>Entregue</div></div><p>🍕 <b>Pizza calabresa  promoção</b></p><p>📍 Reunião comodoro. 2189 — <b>Guanandi</b></p><p><span class="valor">R$ 35,00</span> &nbsp;·&nbsp; Pix &nbsp;·&nbsp; 📱 67991912235</p><p>🏍️ Entregador: <b>Reinaldo De Oliveira Ventura</b> ✅ aceitou</p><p>🔑 Código de entrega: <span class="codigo-entrega">9521</span> <span style="font-size:.82em">(o cliente informa ao entregador)</span></p><div class="chips"><span class="chip">🕐 12:03 · há 24 min</span></div><div class="linha-btns"><a class="btnlink" style="background:var(--azul);color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Reuni%C3%A3o%20comodoro.%202189%2C%20Guanandi%2C%20Campo%20Grande%20MS">🗺️ Maps</a><a class="btnlink" style="background:#33ccff;color:#04222e" target="_blank" rel="noopener" href="https://waze.com/ul?q=Reuni%C3%A3o%20comodoro.%202189%2C%20Guanandi%2C%20Campo%20Grande%20MS&amp;navigate=yes">🚗 Waze</a><a class="btnlink" style="background:#25d366;color:#04160b" target="_blank" rel="noopener" href="https://wa.me/5567991912235?text=Obrigado%20pela%20prefer%C3%AAncia%2C%20Teste!%20%F0%9F%91%91%F0%9F%8D%95%20King%20Ventura%20%E2%80%94%20aqui%2C%20quem%20pede%20tamb%C3%A9m%20%C3%A9%20rei!">💬 Avisar cliente</a></div><div class="linha-btns"><button class="btn-ghost" onclick="voltarStatus(1)">↩️ Voltar</button><button class="btn-ghost" onclick="editarPedido(1)">✏️ Editar</button><button class="btn-ghost" onclick="excluirPedido(this,1)">🗑️ Excluir</button></div></div></div>
+  </section>
+
+  <section id="telaEnt" class="oculto">
+    <div class="topbar"><span class="quem" id="entQuem"></span>
+      <span><button class="btn-ghost btn-mini" onclick="sair()">Sair</button></span></div>
+
+    <div class="online-topo">
+      <button id="btnOnline" class="btn-ok" onclick="alternarOnline()">🟢 Online — recebendo pedidos</button>
+      <p class="sub">Mantenha esta tela aberta para ouvir o alerta de pedido novo.</p>
+    </div>
+
+    <div class="abas">
+      <button class="aba sel" id="abaBtnTurno" onclick="trocarAbaEnt('turno')">🏍️ Turno do dia<span class="selo oculto" id="seloTurno">novo!</span></button>
+      <button class="aba" id="abaBtnMoto" onclick="trocarAbaEnt('moto')">🔧 Minha moto</button>
+    </div>
+
+    <div id="abaTurno">
+      <div class="card" id="cardInstalar">
+        <h2>📲 Deixe o app na sua tela inicial</h2>
+        <p class="sub">Instale o atalho da King Ventura no celular: abre igual a um app, sem baixar arquivo nenhum e sem procurar o link no WhatsApp.</p>
+        <div class="linha-btns"><button class="btn-azul" onclick="instalarApp()">📲 Instalar / adicionar à tela inicial</button></div>
+        <div id="instrucoesInstalar" class="oculto">
+          <ol class="passos">
+            <li>No <b>Android (Chrome)</b>: toque nos <b>três pontinhos ⋮</b> no canto da tela.</li>
+            <li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b> e confirme.</li>
+            <li>Pronto: o ícone da King Ventura fica na sua tela, igual a um app. 👑</li>
+          </ol>
+          <p class="sub">No <b>iPhone (Safari)</b>: toque em <b>Compartilhar</b> (quadradinho com seta) → <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>🏍️ Meus ganhos de hoje</h2>
+        <div class="resumo" id="ganhosEnt"></div>
+        <p class="sub" id="ganhosNota" style="margin-top:8px"></p>
+        <div id="dinheiroRuaEnt"></div>
+      </div>
+      <div id="rotaAgrupada"></div>
+      <div id="listaEnt"></div>
+      <div class="card">
+        <h2>🆘 SOS — ajuda na rua</h2>
+        <div class="sos-grid" id="sosGrid"></div>
+      </div>
+    </div>
+
+    <div id="abaMoto" class="oculto">
+      <div class="card">
+        <h2>🔧 Minha moto</h2>
+        <label>Odômetro atual (km)</label>
+        <input id="motoOdometro" inputmode="numeric" placeholder="Ex.: 45230">
+        <div id="motoItens"></div>
+        <div class="linha-btns"><button class="btn-azul" onclick="salvarMoto()">Salvar minha moto</button></div>
+        <div class="aviso" id="dicaMoto"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+var ORDEM = ['recebido','preparando','pronto','saiu','entregue'];
+var ROTULO = {recebido:'Recebido', preparando:'Preparando', pronto:'Pronto p/ sair', saiu:'Saiu p/ entrega', entregue:'Entregue', cancelado:'Cancelado'};
+var BAIRROS = [
+  {nome:'Tarumã',taxa:0},{nome:'Coophavila II',taxa:0},{nome:'Jardim Pênfigo',taxa:0},
+  {nome:'Batistão',taxa:0},{nome:'Ouro Preto',taxa:0},{nome:'Tijuca',taxa:0},
+  {nome:'Caiobá',taxa:0},{nome:'Portal Caiobá',taxa:0},
+  {nome:'Portal Caiobá II',taxa:5},{nome:'Centenário',taxa:5},{nome:'Jardim Tarumã',taxa:5},
+  {nome:'Lageado',taxa:5},{nome:'Vila São Jorge da Lagoa',taxa:5},
+  {nome:'Guanandi II',taxa:7}
+];
+var AJUSTES_PADRAO = {taxaEntrega:3, limitePix:100, limiteRua:150, sosNome:'', sosTel:''};
+var AJUSTES = Object.assign({}, AJUSTES_PADRAO);
+var perfilSel = 'adm', usuario = null, pedidos = [], timer = null, timerPresenca = null;
+var idsConhecidos = null, prontosConhecidos = null, mapaAnterior = null, audioCtx = null;
+var filtroStatus = 'todos', editandoId = null, estadoOnline = true, eventoInstalar = null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dinheiro(v){return 'R$ ' + Number(v||0).toFixed(2).replace('.',',')}
+function numero(v){var n=parseFloat(String(v==null?'':v).replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n}
+function semAcento(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function mesmoNome(a,b){return semAcento(String(a||'').trim())===semAcento(String(b||'').trim())}
+function hora(d){var x=new Date(d);return ('0'+x.getHours()).slice(-2)+':'+('0'+x.getMinutes()).slice(-2)}
+/* Dia de operação vira às 02h: entrega até 02h conta para o dia anterior */
+function chaveDiaOp(d){var x=new Date(new Date(d).getTime()-2*3600*1000);return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()}
+function ehDiaOp(d){return chaveDiaOp(d)===chaveDiaOp(new Date())}
+function minutosDesde(d){return Math.max(0,Math.round((Date.now()-new Date(d).getTime())/60000))}
+function codigoPedido(p){
+  var s=String(p.id)+'|'+String(p.created_at)+'|'+String(p.cliente||''),h=7;
+  for(var i=0;i<s.length;i++){h=((h*31)+s.charCodeAt(i))>>>0}
+  return ('0000'+(h%10000)).slice(-4);
+}
+function ehEspecial(p){return String(p.cliente||'').indexOf('__')===0}
+function pedidosReais(){return pedidos.filter(function(p){return !ehEspecial(p)})}
+function pedidosHoje(){return pedidosReais().filter(function(p){return ehDiaOp(p.created_at)})}
+function linhaEspecial(tipo){return pedidos.filter(function(p){return p.cliente===tipo})}
+function telWhats(tel){var t=String(tel||'').replace(/\D/g,'');return t?(t.length<=11?'55'+t:t):''}
+
+/* ---------- Configuração do banco (só Adm enxerga) ---------- */
+function config(){try{return JSON.parse(localStorage.getItem('kv_cfg')||'null')}catch(e){return null}}
+function online(){var c=config();return !!(c&&c.url&&c.key)}
+function faixa(msg,classe){var f=$('faixaModo');f.textContent=msg;f.className='modo '+classe}
+function atualizarFaixa(){
+  if(online()) faixa('🟢 ONLINE — pedidos sincronizando entre os celulares','online');
+  else if(perfilSel==='entregador'&&!usuario) faixa('👋 Primeira vez aqui? Cole o código da equipe abaixo para conectar.','teste');
+  else faixa('🧪 MODO TESTE LOCAL — funciona só neste aparelho.','teste');
+}
+function alert2(m){var f=$('faixaModo');var old=f.textContent,cls=f.className;faixa(m,'online');window.scrollTo(0,0);setTimeout(function(){f.textContent=old;f.className=cls},4500)}
+function atualizarVisibilidadeConfig(){
+  var adm = perfilSel==='adm';
+  $('btnConfigLogin').classList.toggle('oculto', !adm);
+  /* Entregador: nada de configuração. Só a caixinha do código, e só até aplicar. */
+  $('caixaCodigoEnt').classList.toggle('oculto', adm || online());
+  atualizarFaixa();
+}
+function salvarConfig(){
+  var url=$('cfgUrl').value.trim().replace(/\/+$/,''), key=$('cfgKey').value.replace(/\s+/g,'');
+  if(!url||!key){$('cfgStatus').textContent='Cole a URL e a chave pública primeiro.';return}
+  localStorage.setItem('kv_cfg',JSON.stringify({url:url,key:key}));
+  $('cfgStatus').textContent='Testando conexão…';
+  buscarPedidos().then(function(){ $('cfgStatus').textContent='✅ Conectado! Pedidos sincronizando.'; atualizarVisibilidadeConfig(); render(); })
+  .catch(function(e){ $('cfgStatus').textContent='❌ Não conectou ('+e.message+'). Confira a URL, a chave e se rodou o SQL.'; });
+}
+function limparConfig(){localStorage.removeItem('kv_cfg');$('cfgUrl').value='';$('cfgKey').value='';$('cfgStatus').textContent='Modo teste local ativado.';atualizarVisibilidadeConfig();buscarPedidos().then(render)}
+function copiarCodigo(){
+  var c=config(); if(!c){alert2('Configure e salve o banco primeiro, depois copie o código.');return}
+  copiarTexto(btoa(JSON.stringify(c)),'Código copiado! Mande no WhatsApp privado do entregador.');
+}
+function aplicarCodigoDe(idTexto,idStatus,aoConectar){
+  try{var c=JSON.parse(atob($(idTexto).value.trim()));
+    if(!c.url||!c.key) throw new Error('x');
+    localStorage.setItem('kv_cfg',JSON.stringify(c));
+    $('cfgUrl').value=c.url;$('cfgKey').value=c.key;
+    $(idStatus).textContent='✅ Código aplicado! Conectando…';
+    buscarPedidos().then(function(){
+      $(idStatus).textContent='✅ Conectado com a King Ventura!';
+      atualizarVisibilidadeConfig(); render();
+      if(aoConectar) aoConectar();
+    }).catch(function(e){$(idStatus).textContent='❌ Não conectou ('+e.message+'). Avise o Adm.';});
+  }catch(e){$(idStatus).textContent='Código inválido — confira se colou inteiro.'}
+}
+function aplicarCodigo(){aplicarCodigoDe('cfgCodigo','cfgStatus')}
+function aplicarCodigoEnt(){aplicarCodigoDe('codigoEnt','codigoEntStatus',function(){alert2('✅ Conectado! Agora entre com seu nome e PIN.')})}
+function copiarTexto(txt,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert2(msg)},function(){alert2('Não consegui copiar automaticamente — selecione e copie na mão.')})}
+  else alert2('Copie manualmente o texto da tela.');
+}
+function copiarSql(){
+  var sql=$('sqlTexto').textContent.trim().replace(/(\n\s*\)\s*)+$/,'');
+  copiarTexto(sql,'SQL copiado! Cole no SQL Editor do Supabase e toque em Run.');
+}
+function baixarPagina(){
+  var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+
+/* ---------- Banco / dados ---------- */
+function api(metodo,caminho,corpo){
+  var c=config();
+  var chave=String(c.key||'').replace(/\s+/g,'');
+  var cabecalhos={'apikey':chave,'Content-Type':'application/json','Prefer':'return=representation'};
+  /* Chave nova (sb_publishable_...) não é token JWT: vai só no apikey, senão dá 401.
+     A anon antiga (eyJ...) continua indo nos dois. */
+  if(chave.indexOf('sb_publishable_')!==0) cabecalhos['Authorization']='Bearer '+chave;
+  return fetch(c.url+'/rest/v1/'+caminho,{method:metodo,headers:cabecalhos,body:corpo?JSON.stringify(corpo):undefined})
+  .then(function(r){if(!r.ok)throw new Error('erro '+r.status);return r.status===204?[]:r.json()});
+}
+function locais(){try{return JSON.parse(localStorage.getItem('kv_pedidos')||'[]')}catch(e){return[]}}
+function salvarLocais(p){localStorage.setItem('kv_pedidos',JSON.stringify(p))}
+function buscarPedidos(){
+  var promessa = online()
+    ? api('GET','pedidos?select=*&order=created_at.desc&limit=300')
+    : Promise.resolve(locais());
+  return promessa.then(function(p){pedidos=p;lerAjustes();return p});
+}
+function criarPedido(d){
+  if(online()) return api('POST','pedidos',d);
+  d.id=Date.now()*1000+Math.floor(Math.random()*1000);d.created_at=new Date().toISOString();
+  var p=locais();p.unshift(d);salvarLocais(p);return Promise.resolve([d]);
+}
+function atualizarPedido(id,campos){
+  if(online()) return api('PATCH','pedidos?id=eq.'+id,campos);
+  var p=locais();p.forEach(function(x){if(String(x.id)===String(id))Object.assign(x,campos)});salvarLocais(p);return Promise.resolve(p);
+}
+function apagarPedido(id){
+  if(online()) return api('DELETE','pedidos?id=eq.'+id);
+  salvarLocais(locais().filter(function(x){return String(x.id)!==String(id)}));return Promise.resolve([]);
+}
+function recarregar(){return buscarPedidos().then(render).catch(function(e){faixa('⚠️ Sem conexão ('+e.message+'). Tentando de novo…','erro')})}
+function gravarLinhaEspecial(tipo,campos){
+  var existentes=linhaEspecial(tipo);
+  var alvo=null;
+  if(tipo==='__PRESENCA__') alvo=existentes.filter(function(p){return mesmoNome(p.entregador,campos.entregador)})[0];
+  else alvo=existentes[0];
+  if(alvo) return atualizarPedido(alvo.id,campos);
+  return criarPedido(Object.assign({cliente:tipo,telefone:'',endereco:'',bairro:'',itens:'',valor:0,pagamento:'',status:'',entregador:'',aceito:false},campos));
+}
+
+/* ---------- Ajustes sincronizados (Adm define, todos veem) ---------- */
+function lerAjustes(){
+  var linhas=linhaEspecial('__CONFIG__');
+  if(linhas.length){
+    try{AJUSTES=Object.assign({},AJUSTES_PADRAO,JSON.parse(linhas[0].itens||'{}'))}catch(e){}
+  }
+  preencherAjustesAdm();
+}
+function preencherAjustesAdm(){
+  var ativo=document.activeElement;
+  if(ativo&&/^aj/.test(ativo.id||'')) return;
+  if(!$('ajTaxa')) return;
+  $('ajTaxa').value=String(AJUSTES.taxaEntrega).replace('.',',');
+  $('ajLimitePix').value=String(AJUSTES.limitePix).replace('.',',');
+  $('ajLimiteRua').value=String(AJUSTES.limiteRua).replace('.',',');
+  $('ajSosNome').value=AJUSTES.sosNome||'';
+  $('ajSosTel').value=AJUSTES.sosTel||'';
+}
+function salvarAjustes(){
+  AJUSTES={
+    taxaEntrega:numero($('ajTaxa').value)||3,
+    limitePix:numero($('ajLimitePix').value)||100,
+    limiteRua:numero($('ajLimiteRua').value)||150,
+    sosNome:$('ajSosNome').value.trim(),
+    sosTel:$('ajSosTel').value.trim()
+  };
+  gravarLinhaEspecial('__CONFIG__',{itens:JSON.stringify(AJUSTES),status:'config'})
+    .then(function(){alert2('✅ Ajustes salvos para toda a equipe!');recarregar()})
+    .catch(function(e){alert2('❌ Não salvou ('+e.message+').')});
+}
+
+/* ---------- Dinheiro na rua / acertos ---------- */
+function dinheiroNaRua(nome){
+  var recebido=pedidosHoje().filter(function(p){
+    return mesmoNome(p.entregador,nome)&&p.status==='entregue'&&p.pagamento==='Dinheiro';
+  }).reduce(function(s,p){return s+Number(p.valor||0)},0);
+  var acertado=linhaEspecial('__ACERTO__').filter(function(p){
+    return mesmoNome(p.entregador,nome)&&ehDiaOp(p.created_at);
+  }).reduce(function(s,p){return s+Number(p.valor||0)},0);
+  return {recebido:recebido,acertado:acertado,saldo:recebido-acertado};
+}
+
+/* ---------- Login / telas ---------- */
+function selPerfil(p){
+  perfilSel=p;
+  $('perfilAdm').classList.toggle('sel',p==='adm');
+  $('perfilEnt').classList.toggle('sel',p==='entregador');
+  dicaPin(); atualizarVisibilidadeConfig();
+}
+function dicaPin(){
+  $('dicaPin').textContent = (perfilSel==='adm'&&!localStorage.getItem('kv_pin_adm'))
+    ? 'Primeira vez como Adm neste aparelho: o PIN que você digitar fica sendo o seu PIN de Adm aqui.' : '';
+}
+function entrar(){
+  var nome=$('loginNome').value.trim(), pin=$('loginPin').value.trim();
+  if(!nome){alert2('Digite seu nome.');return}
+  if(!/^\d{4}$/.test(pin)){alert2('O PIN precisa ter 4 números.');return}
+  if(perfilSel==='adm'){
+    var salvo=localStorage.getItem('kv_pin_adm');
+    if(!salvo) localStorage.setItem('kv_pin_adm',pin);
+    else if(salvo!==pin){alert2('PIN de Adm incorreto neste aparelho.');return}
+  }
+  usuario={nome:nome,perfil:perfilSel};
+  localStorage.setItem('kv_usuario',JSON.stringify(usuario));
+  try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  abrirApp();
+}
+function sair(){
+  if(usuario&&usuario.perfil==='entregador'&&estadoOnline) gravarPresenca(false);
+  usuario=null;localStorage.removeItem('kv_usuario');
+  clearInterval(timer);clearInterval(timerPresenca);
+  mostrar('telaLogin');atualizarVisibilidadeConfig();
+}
+function mostrar(id){
+  /* Configuração é só do Adm: entregador nunca abre essa tela */
+  if(id==='telaConfig'&&((usuario&&usuario.perfil!=='adm')||(!usuario&&perfilSel!=='adm'))){
+    id=usuario?'telaEnt':'telaLogin';
+  }
+  ['telaLogin','telaConfig','telaAdm','telaEnt'].forEach(function(t){$(t).classList.toggle('oculto',t!==id)});
+  window.scrollTo(0,0);
+}
+function voltar(){ if(usuario) abrirApp(); else mostrar('telaLogin'); }
+function abrirApp(){
+  idsConhecidos=null;prontosConhecidos=null;mapaAnterior=null;
+  if(usuario.perfil==='adm'){$('admQuem').textContent='👑 '+usuario.nome+' (Adm)';mostrar('telaAdm')}
+  else{
+    $('entQuem').textContent='🏍️ '+usuario.nome;mostrar('telaEnt');
+    estadoOnline=localStorage.getItem('kv_online_'+semAcento(usuario.nome))!=='0';
+    carregarMoto(); atualizarBotaoOnline(); atualizarCardInstalar();
+  }
+  atualizarFaixa();
+  recarregar().then(function(){
+    if(usuario&&usuario.perfil==='entregador') gravarPresenca(estadoOnline);
+  });
+  clearInterval(timer);clearInterval(timerPresenca);
+  timer=setInterval(recarregar, online()?5000:2500);
+  timerPresenca=setInterval(function(){
+    if(usuario&&usuario.perfil==='entregador'&&estadoOnline) gravarPresenca(true);
+  },60000);
+}
+function gravarPresenca(on){
+  if(!usuario) return Promise.resolve();
+  return gravarLinhaEspecial('__PRESENCA__',{
+    entregador:usuario.nome,status:on?'online':'offline',itens:new Date().toISOString()
+  }).catch(function(){});
+}
+function alternarOnline(){
+  estadoOnline=!estadoOnline;
+  localStorage.setItem('kv_online_'+semAcento(usuario.nome),estadoOnline?'1':'0');
+  atualizarBotaoOnline();
+  gravarPresenca(estadoOnline).then(recarregar);
+  alert2(estadoOnline?'🟢 Você está online, recebendo pedidos.':'⏸️ Você ficou offline. Toque de novo para voltar.');
+}
+function atualizarBotaoOnline(){
+  var b=$('btnOnline');if(!b)return;
+  b.textContent=estadoOnline?'🟢 Online — recebendo pedidos (toque p/ pausar)':'⏸️ Offline — toque para ficar online';
+  b.className=estadoOnline?'btn-ok':'btn-vermelho';
+}
+function confirmarAcao(btn,fn){
+  if(btn.dataset.confirmando==='1'){btn.dataset.confirmando='';fn();return}
+  btn.dataset.confirmando='1';
+  var original=btn.textContent;
+  btn.textContent='Tem certeza? Toque de novo';
+  setTimeout(function(){btn.dataset.confirmando='';btn.textContent=original},3500);
+}
+
+/* ---------- Colar texto da conversa ---------- */
+function analisarTexto(txt){
+  var r={cliente:'',telefone:'',endereco:'',bairro:'',itens:'',valor:0,pagamento:'',avisos:[]};
+  var linhas=String(txt||'').split(/\n+/).map(function(l){return l.trim()}).filter(Boolean);
+  var tudo=String(txt||''), baixo=semAcento(tudo);
+  var tel=tudo.match(/\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/);
+  if(tel) r.telefone=tel[0].trim();
+  var valores=[],m,reValor=/r\$\s*([\d.]+,\d{2}|\d+(?:[.,]\d{2})?)/gi;
+  while((m=reValor.exec(tudo))!==null) valores.push(numero(m[1]));
+  var totalMatch=tudo.match(/total[^0-9]*r\$\s*([\d.]+,\d{2}|\d+(?:[.,]\d{2})?)/i);
+  if(totalMatch) r.valor=numero(totalMatch[1]);
+  else if(valores.length) r.valor=valores[valores.length-1];
+  if(/ja pag|paguei|pix feito|pagamento feito/.test(baixo)) r.pagamento='Já pago';
+  else if(/pix/.test(baixo)) r.pagamento='Pix';
+  else if(/cartao|maquininha|credito|debito/.test(baixo)) r.pagamento='Cartão';
+  else if(/dinheiro|troco/.test(baixo)) r.pagamento='Dinheiro';
+  for(var i=0;i<BAIRROS.length;i++){
+    if(baixo.indexOf(semAcento(BAIRROS[i].nome))>=0){r.bairro=BAIRROS[i].nome;break}
+  }
+  if(!r.bairro){
+    var mb=tudo.match(/bairro[:\s]+([A-Za-zÀ-ú][A-Za-zÀ-ú ]{2,40})/i);
+    if(mb) r.bairro=mb[1].trim().replace(/\s+(rua|avenida|total|pix).*$/i,'').trim();
+  }
+  linhas.forEach(function(l){
+    if(!r.endereco&&/(rua|avenida|av\.|travessa|alameda|estrada)\b/i.test(l)){
+      r.endereco=l.replace(/^endere[çc]o[:\s]*/i,'').trim();
+    }
+    var mn=l.match(/^nome[:\s]+(.+)$/i);
+    if(mn&&!r.cliente) r.cliente=mn[1].trim();
+  });
+  if(!r.cliente&&linhas.length){
+    var primeira=linhas[0].replace(/^(oi|olá|ola|boa noite|boa tarde|bom dia)[,!.\s]*/i,'').trim();
+    if(primeira.length>=2&&primeira.length<=40&&!/\d/.test(primeira)&&!/pizza|pedido|king|quero|grande|brotinho/i.test(primeira)) r.cliente=primeira;
+  }
+  var itens=linhas.filter(function(l){
+    return /pizza|grande|brotinho|calabresa|mu[çc]arela|mussarela|frango|bacon|baiana|crocante|coca|guaran|fanta|refrigerante|meio a meio|borda|adicional|presunto|lombo|milho|catupiry/i.test(l)
+      && !/total|r\$/i.test(l);
+  }).map(function(l){return l.replace(/^[-•*\d.)\s]+/,'').trim()});
+  if(itens.length) r.itens=itens.join(' + ');
+  if(!r.cliente) r.avisos.push('nome do cliente');
+  if(!r.telefone) r.avisos.push('telefone');
+  if(!r.endereco) r.avisos.push('endereço');
+  if(!r.bairro) r.avisos.push('bairro');
+  if(!r.itens) r.avisos.push('itens');
+  if(!r.valor) r.avisos.push('valor total');
+  if(!r.pagamento) r.avisos.push('forma de pagamento');
+  return r;
+}
+function preencherDoTexto(){
+  var txt=$('pColar').value.trim();
+  if(!txt){$('colarAviso').textContent='Cole o texto da conversa primeiro.';return}
+  var r=analisarTexto(txt);
+  if(r.cliente) $('pCliente').value=r.cliente;
+  if(r.telefone) $('pTelefone').value=r.telefone;
+  if(r.endereco) $('pEndereco').value=r.endereco;
+  if(r.bairro) $('pBairro').value=r.bairro;
+  if(r.itens) $('pItens').value=r.itens;
+  if(r.valor) $('pValor').value=String(r.valor.toFixed(2)).replace('.',',');
+  if(r.pagamento) $('pPagamento').value=r.pagamento;
+  mostrarTaxaBairro(); avisoDinheiro();
+  $('colarAviso').innerHTML=r.avisos.length
+    ? '⚠️ Confira antes de lançar — não achei: <b>'+esc(r.avisos.join(', '))+'</b>. Complete na mão.'
+    : '✅ Preenchi tudo que achei. Confira e lance o pedido.';
+}
+function taxaDoBairro(nome){
+  var n=semAcento(String(nome||'').trim());
+  for(var i=0;i<BAIRROS.length;i++){if(semAcento(BAIRROS[i].nome)===n) return BAIRROS[i].taxa}
+  return null;
+}
+function mostrarTaxaBairro(){
+  var taxa=taxaDoBairro($('pBairro').value), caixa=$('taxaBairro');
+  if(taxa===null){caixa.innerHTML=$('pBairro').value.trim()?'<p class="sub" style="margin-top:6px">Bairro fora da lista conhecida — confira a taxa pela distância (até 3 km grátis, 3–4 km R$ 5, +R$ 1/km).</p>':'';return}
+  caixa.innerHTML='<div class="alerta-caixa" style="background:#0e2c4d;border-color:var(--azul);color:#bcd7f2">🛵 Taxa de entrega desse bairro: <b>'+(taxa===0?'GRÁTIS':dinheiro(taxa))+'</b>'
+    +(taxa>0?' <button class="btn-mini btn-claro" style="margin-left:8px" onclick="somarTaxa('+taxa+')">Somar ao valor total</button>':'')
+    +'<br><span style="font-weight:400;font-size:.85em">Só você (Adm) vê essa taxa — o entregador não vê.</span></div>';
+}
+function somarTaxa(taxa){
+  var atual=numero($('pValor').value);
+  $('pValor').value=String((atual+taxa).toFixed(2)).replace('.',',');
+  avisoDinheiro();
+  alert2('Taxa somada: total agora é '+dinheiro(atual+taxa)+'. Confira se já não estava incluída!');
+}
+function avisoDinheiro(){
+  var caixa=$('alertaDinheiro');if(!caixa)return;
+  var valor=numero($('pValor').value), pag=$('pPagamento').value;
+  var msgs=[];
+  if(pag==='Dinheiro'&&valor>AJUSTES.limitePix){
+    msgs.push('💵 Pedido em dinheiro acima de '+dinheiro(AJUSTES.limitePix)+'. Considere pedir <b>Pix antecipado</b> antes de sair — protege o entregador e você.');
+  }
+  var ent=$('pEntregador').value.trim();
+  if(pag==='Dinheiro'&&ent){
+    var saldo=dinheiroNaRua(ent).saldo;
+    if(saldo+valor>AJUSTES.limiteRua) msgs.push('⚠️ '+esc(ent)+' já está com '+dinheiro(saldo)+' na rua. Com esse pedido passa do limite de '+dinheiro(AJUSTES.limiteRua)+' — peça acerto ou Pix antecipado.');
+  }
+  caixa.innerHTML=msgs.length?'<div class="alerta-caixa">'+msgs.join('<br>')+'</div>':'';
+}
+
+/* ---------- Lançar / editar / status ---------- */
+function lancarPedido(){
+  var cliente=$('pCliente').value.trim();
+  if(!cliente){alert2('Digite o nome do cliente.');return}
+  var dados={cliente:cliente,telefone:$('pTelefone').value.trim(),endereco:$('pEndereco').value.trim(),
+    bairro:$('pBairro').value.trim(),itens:$('pItens').value.trim(),valor:numero($('pValor').value),
+    pagamento:$('pPagamento').value,entregador:$('pEntregador').value.trim()};
+  if(editandoId){
+    var original=pedidos.filter(function(p){return String(p.id)===String(editandoId)})[0];
+    if(original&&!mesmoNome(original.entregador,dados.entregador)) dados.aceito=false;
+    atualizarPedido(editandoId,dados).then(function(){
+      cancelarEdicao();alert2('✅ Pedido de '+cliente+' atualizado!');recarregar();
+    }).catch(function(e){alert2('❌ Não salvou ('+e.message+').')});
+    return;
+  }
+  dados.status='recebido';dados.aceito=false;
+  criarPedido(dados).then(function(){
+    ['pCliente','pTelefone','pEndereco','pBairro','pItens','pValor','pColar'].forEach(function(i){$(i).value=''});
+    $('colarAviso').textContent='';$('taxaBairro').innerHTML='';$('alertaDinheiro').innerHTML='';
+    alert2('✅ Pedido de '+cliente+' lançado como RECEBIDO!');recarregar();
+  }).catch(function(e){alert2('❌ Não salvou ('+e.message+'). Confira a conexão.')});
+}
+function editarPedido(id){
+  var p=pedidos.filter(function(x){return String(x.id)===String(id)})[0];
+  if(!p)return;
+  editandoId=id;
+  $('pCliente').value=p.cliente||'';$('pTelefone').value=p.telefone||'';
+  $('pEndereco').value=p.endereco||'';$('pBairro').value=p.bairro||'';
+  $('pEntregador').value=p.entregador||'';$('pItens').value=p.itens||'';
+  $('pValor').value=String(Number(p.valor||0).toFixed(2)).replace('.',',');
+  $('pPagamento').value=p.pagamento||'Pix';
+  $('btnLancar').textContent='💾 Salvar alterações do pedido';
+  $('linhaCancelarEdicao').classList.remove('oculto');
+  mostrarTaxaBairro();avisoDinheiro();
+  window.scrollTo(0,0);
+  alert2('✏️ Editando pedido de '+p.cliente+' — altere e toque em Salvar.');
+}
+function cancelarEdicao(){
+  editandoId=null;
+  ['pCliente','pTelefone','pEndereco','pBairro','pItens','pValor'].forEach(function(i){$(i).value=''});
+  $('btnLancar').textContent='Lançar pedido → recebido';
+  $('linhaCancelarEdicao').classList.add('oculto');
+}
+function mudarStatus(id,status){atualizarPedido(id,{status:status}).then(recarregar)}
+function avancarStatus(id){
+  var p=pedidos.filter(function(x){return String(x.id)===String(id)})[0];
+  if(!p)return;
+  var i=ORDEM.indexOf(p.status);
+  if(i>=0&&i<ORDEM.length-1) mudarStatus(id,ORDEM[i+1]);
+}
+function voltarStatus(id){
+  var p=pedidos.filter(function(x){return String(x.id)===String(id)})[0];
+  if(!p)return;
+  var i=ORDEM.indexOf(p.status);
+  if(i>0) mudarStatus(id,ORDEM[i-1]);
+}
+function cancelarPedido(btn,id){confirmarAcao(btn,function(){mudarStatus(id,'cancelado')})}
+function excluirPedido(btn,id){confirmarAcao(btn,function(){apagarPedido(id).then(recarregar)})}
+function setFiltro(f){filtroStatus=f;renderAdm()}
+
+/* ---------- Cartão do pedido ---------- */
+function trilhaStatus(p){
+  if(p.status==='cancelado') return '';
+  var atual=ORDEM.indexOf(p.status);
+  return '<div class="trilha">'+ORDEM.map(function(st,i){
+    var classe=i<atual?'feita':(i===atual?'atual':'');
+    var rotulo={recebido:'Recebido',preparando:'Preparando',pronto:'Pronto',saiu:'Saiu',entregue:'Entregue'}[st];
+    return '<div class="etapa '+classe+'"><span class="ponto"></span>'+rotulo+'</div>';
+  }).join('')+'</div>';
+}
+function msgCliente(p){
+  var nome=(p.cliente||'').split(' ')[0];
+  var msgs={
+    recebido:'Olá, '+nome+'! 👑 Aqui é a King Ventura. Recebemos seu pedido e já vamos preparar. 🍕',
+    preparando:'Olá, '+nome+'! 👑 Seu pedido da King Ventura está sendo preparado. 🍕',
+    pronto:'Olá, '+nome+'! 👑 Seu pedido da King Ventura ficou pronto e já vai sair para entrega. 🏍️',
+    saiu:'Olá, '+nome+'! 👑 Seu pedido da King Ventura saiu para entrega! 🏍️ Quando o entregador chegar, informe o código '+codigoPedido(p)+' para confirmar o recebimento.',
+    entregue:'Obrigado pela preferência, '+nome+'! 👑🍕 King Ventura — aqui, quem pede também é rei!'
+  };
+  return msgs[p.status]||msgs.recebido;
+}
+function cartaoPedido(p,botoes,contexto){
+  var tel=telWhats(p.telefone);
+  var destino=encodeURIComponent(((p.endereco||'')+', '+(p.bairro||'')+', Campo Grande MS'));
+  var rota='<a class="btnlink" style="background:var(--azul);color:#fff" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+destino+'">🗺️ Maps</a>'
+         + '<a class="btnlink" style="background:#33ccff;color:#04222e" target="_blank" rel="noopener" href="https://waze.com/ul?q='+destino+'&navigate=yes">🚗 Waze</a>';
+  var whats='';
+  if(tel&&contexto==='adm'){
+    whats='<a class="btnlink" style="background:#25d366;color:#04160b" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent(msgCliente(p))+'">💬 Avisar cliente</a>';
+  }else if(tel){
+    whats='<a class="btnlink" style="background:#25d366;color:#04160b" target="_blank" rel="noopener" href="https://wa.me/'+tel+'">💬 WhatsApp</a>';
+  }
+  var mins=minutosDesde(p.created_at);
+  var chips='<span class="chip">🕐 '+hora(p.created_at)+' · há '+mins+' min</span>';
+  if(p.status!=='entregue'&&p.status!=='cancelado'&&mins>=50) chips+='<span class="chip perigo">⏰ atrasando</span>';
+  else if(p.status!=='entregue'&&p.status!=='cancelado'&&mins>=30) chips+='<span class="chip atencao">⏳ '+mins+' min aberto</span>';
+  if(p.pagamento==='Dinheiro'&&Number(p.valor||0)>AJUSTES.limitePix&&p.status!=='entregue'&&p.status!=='cancelado'){
+    chips+='<span class="chip atencao">💵 dinheiro alto — Pix antecipado?</span>';
+  }
+  var mesmaRegiao=pedidosHoje().filter(function(x){
+    return String(x.id)!==String(p.id)&&x.status!=='entregue'&&x.status!=='cancelado'
+      &&semAcento(x.bairro)===semAcento(p.bairro)&&p.bairro;
+  }).length;
+  if(mesmaRegiao&&p.status!=='entregue'&&p.status!=='cancelado'){
+    chips+='<span class="chip boa">🧭 +'+mesmaRegiao+' na mesma região — dá pra agrupar</span>';
+  }
+  var codigoHtml='';
+  if(contexto==='adm'&&p.status!=='cancelado'){
+    codigoHtml='<p>🔑 Código de entrega: <span class="codigo-entrega">'+codigoPedido(p)+'</span> <span style="font-size:.82em">(o cliente informa ao entregador)</span></p>';
+  }
+  return '<div class="pedido '+esc(p.status)+'">'
+    + '<div class="cab"><span class="nome">'+esc(p.cliente)+'</span><span class="badge b-'+esc(p.status)+'">'+esc(ROTULO[p.status]||p.status)+'</span></div>'
+    + trilhaStatus(p)
+    + (p.itens?'<p>🍕 <b>'+esc(p.itens)+'</b></p>':'')
+    + '<p>📍 '+esc(p.endereco||'—')+(p.bairro?' — <b>'+esc(p.bairro)+'</b>':'')+'</p>'
+    + '<p><span class="valor">'+dinheiro(p.valor)+'</span> &nbsp;·&nbsp; '+esc(p.pagamento||'')+(p.telefone?' &nbsp;·&nbsp; 📱 '+esc(p.telefone):'')+'</p>'
+    + (p.entregador?'<p>🏍️ Entregador: <b>'+esc(p.entregador)+'</b>'+(p.aceito?' ✅ aceitou':' ⏳ aguardando aceite')+'</p>':'<p>🏍️ Sem entregador ainda</p>')
+    + codigoHtml
+    + '<div class="chips">'+chips+'</div>'
+    + '<div class="linha-btns">'+rota+whats+'</div>'
+    + botoes + '</div>';
+}
+
+/* ---------- Tela do Adm ---------- */
+function beep(){
+  if(audioCtx){
+    try{audioCtx.resume();
+      [0,0.25,0.5].forEach(function(t){
+        var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.frequency.value=880;o.connect(g);g.connect(audioCtx.destination);
+        g.gain.setValueAtTime(0.25,audioCtx.currentTime+t);
+        g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+t+0.22);
+        o.start(audioCtx.currentTime+t);o.stop(audioCtx.currentTime+t+0.24);
+      });
+    }catch(e){}
+  }
+  if(navigator.vibrate) navigator.vibrate([300,120,300,120,500]);
+}
+function mostrarBanner(texto){
+  var b=$('alertaNovo');b.textContent=texto;b.style.display='block';
+  setTimeout(function(){b.style.display='none'},12000);
+}
+function renderAdm(){
+  var hoje=pedidosHoje();
+  /* Painel de status (toque para filtrar) */
+  var contagens={todos:hoje.length};
+  ORDEM.concat(['cancelado']).forEach(function(st){
+    contagens[st]=hoje.filter(function(p){return p.status===st}).length;
+  });
+  $('painelStatus').innerHTML=['todos'].concat(ORDEM).concat(['cancelado']).map(function(st){
+    var rotulo=st==='todos'?'Todos':ROTULO[st].replace(' p/ sair','').replace(' p/ entrega','');
+    return '<button class="'+(filtroStatus===st?'sel':'')+'" onclick="setFiltro(\''+st+'\')">'
+      +'<span class="num">'+contagens[st]+'</span><span class="rot">'+rotulo+'</span></button>';
+  }).join('');
+
+  /* Alerta quando o entregador aceita / sai / entrega */
+  var mapa={};
+  hoje.forEach(function(p){mapa[p.id]=p.status+'|'+(p.aceito?'1':'0')});
+  if(mapaAnterior){
+    hoje.forEach(function(p){
+      var antes=mapaAnterior[p.id];
+      if(antes&&antes!==mapa[p.id]){
+        if(p.status==='entregue'){beep();mostrarBanner('✅ '+p.cliente+' entregue por '+(p.entregador||'entregador')+'!')}
+        else if(p.status==='saiu'){beep();mostrarBanner('🏍️ Pedido de '+p.cliente+' saiu para entrega!')}
+        else if(p.aceito&&antes.split('|')[1]==='0'){beep();mostrarBanner('✋ '+(p.entregador||'Entregador')+' aceitou o pedido de '+p.cliente+'!')}
+      }
+    });
+  }
+  mapaAnterior=mapa;
+
+  var entregues=hoje.filter(function(p){return p.status==='entregue'});
+  var vendas=entregues.reduce(function(s,p){return s+Number(p.valor||0)},0);
+  $('fechamento').innerHTML =
+      '<div class="box"><div class="num">'+hoje.filter(function(p){return p.status!=='cancelado'}).length+'</div><div class="rot">pedidos hoje</div></div>'
+    + '<div class="box"><div class="num">'+entregues.length+'</div><div class="rot">entregues</div></div>'
+    + '<div class="box"><div class="num">'+dinheiro(vendas)+'</div><div class="rot">vendas entregues</div></div>'
+    + '<div class="box"><div class="num">'+dinheiro(entregues.length*AJUSTES.taxaEntrega)+'</div><div class="rot">pagar entregador(es)</div></div>';
+  var pags={};entregues.forEach(function(p){pags[p.pagamento]=(pags[p.pagamento]||0)+Number(p.valor||0)});
+  var detPag=Object.keys(pags).map(function(k){return esc(k)+': '+dinheiro(pags[k])}).join(' · ');
+  $('fechamentoDetalhe').innerHTML=detPag?'💳 '+detPag:'Nenhuma entrega concluída hoje ainda.';
+
+  /* Entregadores: presença, entregas, ganhos e dinheiro na rua */
+  var nomes={};
+  hoje.forEach(function(p){if(p.entregador) nomes[p.entregador.trim()]=true});
+  linhaEspecial('__PRESENCA__').forEach(function(p){if(p.entregador) nomes[p.entregador.trim()]=true});
+  var listaNomes=Object.keys(nomes);
+  if(!listaNomes.length){
+    $('painelEntregadores').innerHTML='<p class="sub">Nenhum entregador ainda hoje. Quando ele entrar no app, aparece aqui.</p>';
+  }else{
+    $('painelEntregadores').innerHTML=listaNomes.map(function(nome){
+      var presenca=linhaEspecial('__PRESENCA__').filter(function(p){return mesmoNome(p.entregador,nome)})[0];
+      var sinal='⚪ sem sinal';
+      if(presenca){
+        var quando=presenca.itens||presenca.created_at;
+        if(presenca.status==='online'&&ehDiaOp(quando)&&minutosDesde(quando)<=10) sinal='🟢 online';
+        else if(presenca.status==='online'&&ehDiaOp(quando)) sinal='🟡 sem sinal há '+minutosDesde(quando)+' min';
+        else sinal='⏸️ offline';
+      }
+      var feitas=entregues.filter(function(p){return mesmoNome(p.entregador,nome)}).length;
+      var rua=dinheiroNaRua(nome);
+      var nomeCod=encodeURIComponent(nome);
+      var corSaldo=rua.saldo>AJUSTES.limiteRua?'perigo':(rua.saldo>AJUSTES.limiteRua*0.7?'atencao':'boa');
+      return '<div class="moto-item"><div class="cab"><span class="titulo">🏍️ '+esc(nome)+'</span><span class="chip">'+sinal+'</span></div>'
+        +'<p class="sub" style="margin-top:6px">'+feitas+' entrega(s) × '+dinheiro(AJUSTES.taxaEntrega)+' = <b style="color:var(--txt)">'+dinheiro(feitas*AJUSTES.taxaEntrega)+'</b></p>'
+        +'<div class="chips"><span class="chip '+corSaldo+'">💵 dinheiro na rua: '+dinheiro(rua.saldo)+' / '+dinheiro(AJUSTES.limiteRua)+'</span>'
+        +(rua.acertado?'<span class="chip">acertado hoje: '+dinheiro(rua.acertado)+'</span>':'')+'</div>'
+        +(rua.saldo>0
+          ? '<div class="linha-acerto"><input id="acerto-'+nomeCod+'" inputmode="decimal" placeholder="Valor do acerto (vazio = total)">'
+            +'<button class="btn-claro btn-mini" onclick="registrarAcerto(\''+nomeCod+'\')">Registrar acerto</button></div>'
+          : '')
+        +'</div>';
+    }).join('');
+  }
+  var acertosHoje=linhaEspecial('__ACERTO__').filter(function(p){return ehDiaOp(p.created_at)});
+  if(acertosHoje.length){
+    $('painelEntregadores').innerHTML+=acertosHoje.map(function(a){
+      return '<p class="sub" style="margin-top:8px">🧾 Acerto de '+dinheiro(a.valor)+' — '+esc(a.entregador)+' às '+hora(a.created_at)
+        +' <button class="btn-ghost btn-mini" onclick="desfazerAcerto(this,'+a.id+')">Desfazer</button></p>';
+    }).join('');
+  }
+
+  /* Lista agrupada por status */
+  var html='';
+  ORDEM.concat(['cancelado']).forEach(function(st){
+    if(filtroStatus!=='todos'&&filtroStatus!==st) return;
+    var lista=hoje.filter(function(p){return p.status===st});
+    if(!lista.length) return;
+    html+='<h3 class="grupo">'+ROTULO[st]+' ('+lista.length+')</h3>';
+    lista.forEach(function(p){
+      var b='<div class="linha-btns">';
+      var proximo={recebido:'🍳 Começar a preparar',preparando:'✅ Marcar pronto',pronto:'🏍️ Saiu p/ entrega',saiu:'✔️ Entregue'}[st];
+      if(proximo) b+='<button class="'+(st==='saiu'?'btn-ok':'btn-claro')+'" onclick="avancarStatus('+p.id+')">'+proximo+'</button>';
+      if(ORDEM.indexOf(st)>0&&st!=='cancelado') b+='<button class="btn-ghost" onclick="voltarStatus('+p.id+')">↩️ Voltar</button>';
+      b+='<button class="btn-ghost" onclick="editarPedido('+p.id+')">✏️ Editar</button>';
+      if(st!=='entregue'&&st!=='cancelado') b+='<button class="btn-ghost" onclick="cancelarPedido(this,'+p.id+')">Cancelar</button>';
+      if(st==='entregue'||st==='cancelado') b+='<button class="btn-ghost" onclick="excluirPedido(this,'+p.id+')">🗑️ Excluir</button>';
+      b+='</div>';
+      html+=cartaoPedido(p,b,'adm');
+    });
+  });
+  $('listaAdm').innerHTML=html||'<div class="vazio">Nenhum pedido '+(filtroStatus==='todos'?'hoje ainda. Lance o primeiro aí em cima 🍕':'nesse status.')+'</div>';
+}
+function registrarAcerto(nomeCod){
+  var nome=decodeURIComponent(nomeCod);
+  var campo=$('acerto-'+nomeCod);
+  var saldo=dinheiroNaRua(nome).saldo;
+  var valor=campo&&campo.value.trim()?numero(campo.value):saldo;
+  if(valor<=0){alert2('Informe um valor de acerto maior que zero.');return}
+  if(valor>saldo) valor=saldo;
+  criarPedido({cliente:'__ACERTO__',telefone:'',endereco:'',bairro:'',itens:'Acerto dinheiro na rua',
+    valor:valor,pagamento:'',status:'acerto',entregador:nome,aceito:false})
+  .then(function(){alert2('🧾 Acerto de '+dinheiro(valor)+' registrado para '+nome+'.');recarregar()})
+  .catch(function(e){alert2('❌ Não registrou ('+e.message+').')});
+}
+function desfazerAcerto(btn,id){confirmarAcao(btn,function(){apagarPedido(id).then(recarregar)})}
+function exportarCsv(){
+  var hoje=pedidosHoje();
+  var linhas=[['hora','cliente','telefone','endereco','bairro','itens','valor','pagamento','status','entregador','codigo']];
+  hoje.forEach(function(p){
+    linhas.push([hora(p.created_at),p.cliente,p.telefone,p.endereco,p.bairro,p.itens,
+      Number(p.valor||0).toFixed(2).replace('.',','),p.pagamento,ROTULO[p.status]||p.status,p.entregador,codigoPedido(p)]);
+  });
+  var csv='\ufeff'+linhas.map(function(l){
+    return l.map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(';');
+  }).join('\n');
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='fechamento-king-ventura.csv';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+
+/* ---------- Tela do entregador ---------- */
+function trocarAbaEnt(aba){
+  $('abaTurno').classList.toggle('oculto',aba!=='turno');
+  $('abaMoto').classList.toggle('oculto',aba!=='moto');
+  $('abaBtnTurno').classList.toggle('sel',aba==='turno');
+  $('abaBtnMoto').classList.toggle('sel',aba==='moto');
+  if(aba==='turno') $('seloTurno').classList.add('oculto');
+  window.scrollTo(0,0);
+}
+function aceitar(id){
+  var p=pedidos.filter(function(x){return String(x.id)===String(id)})[0];
+  if(p&&p.pagamento==='Dinheiro'){
+    var saldo=dinheiroNaRua(usuario.nome).saldo;
+    if(saldo+Number(p.valor||0)>AJUSTES.limiteRua){
+      alert2('💵 Você está com '+dinheiro(saldo)+' em dinheiro na rua (limite '+dinheiro(AJUSTES.limiteRua)+'). Acerte com o Adm antes de pegar outro pedido em dinheiro. Pix e cartão continuam liberados.');
+      return;
+    }
+  }
+  atualizarPedido(id,{entregador:usuario.nome,aceito:true}).then(recarregar);
+}
+function entregarComCodigo(id){
+  var p=pedidos.filter(function(x){return String(x.id)===String(id)})[0];
+  var campo=$('codigo-'+id);
+  var digitado=campo?campo.value.replace(/\D/g,''):'';
+  if(!p) return;
+  if(digitado!==codigoPedido(p)){
+    alert2('🔑 Código não confere. Peça os 4 números ao cliente e tente de novo.');
+    if(campo){campo.focus();campo.select()}
+    return;
+  }
+  mudarStatus(id,'entregue');
+  alert2('✅ Entrega confirmada com o código. Bom trabalho, rei! 👑');
+}
+function entregarSemCodigo(btn,id){
+  confirmarAcao(btn,function(){mudarStatus(id,'entregue')});
+}
+function renderSos(){
+  var tel=telWhats(AJUSTES.sosTel);
+  var contato='';
+  if(tel){
+    contato='<a class="ajuda" href="tel:+'+tel+'">📞 '+(AJUSTES.sosNome?esc(AJUSTES.sosNome):'Contato de emergência')+'</a>'
+      +'<a class="ajuda" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent('Preciso de ajuda aqui na rua! 🏍️')+'">💬 Pedir ajuda no WhatsApp</a>';
+  }
+  $('sosGrid').innerHTML=
+      '<a href="tel:190">🚓 190 Polícia</a>'
+    + '<a href="tel:192">🚑 192 SAMU</a>'
+    + '<a href="tel:193">🚒 193 Bombeiros</a>'
+    + contato
+    + '<a class="ajuda" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('borracharia perto de mim')+'">🛞 Borracharia perto</a>'
+    + '<a class="ajuda" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('posto de combustível perto de mim')+'">⛽ Posto perto</a>'
+    + '<a class="ajuda" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('oficina de motos perto de mim')+'">🔧 Oficina perto</a>';
+}
+function renderEnt(){
+  atualizarBotaoOnline();
+  var hoje=pedidosHoje();
+  var minhas=hoje.filter(function(p){return mesmoNome(p.entregador,usuario.nome)});
+  var disponiveis=hoje.filter(function(p){
+    return !String(p.entregador||'').trim()&&p.status!=='entregue'&&p.status!=='cancelado';
+  });
+  var feitas=minhas.filter(function(p){return p.status==='entregue'}).length;
+  var pendentes=minhas.filter(function(p){return p.status!=='entregue'&&p.status!=='cancelado'}).length;
+  $('ganhosEnt').innerHTML =
+      '<div class="box"><div class="num">'+feitas+'</div><div class="rot">entregas feitas</div></div>'
+    + '<div class="box"><div class="num">'+dinheiro(feitas*AJUSTES.taxaEntrega)+'</div><div class="rot">ganho hoje</div></div>'
+    + '<div class="box"><div class="num">'+pendentes+'</div><div class="rot">a entregar</div></div>';
+  $('ganhosNota').innerHTML='Você ganha <b>'+dinheiro(AJUSTES.taxaEntrega)+' por entrega concluída</b>.';
+  var rua=dinheiroNaRua(usuario.nome);
+  $('dinheiroRuaEnt').innerHTML=rua.saldo>0
+    ? '<div class="alerta-caixa'+(rua.saldo>AJUSTES.limiteRua?' vermelha':'')+'">💵 Dinheiro na rua com você: <b>'+dinheiro(rua.saldo)+'</b> (limite '+dinheiro(AJUSTES.limiteRua)+').'
+      +(rua.saldo>AJUSTES.limiteRua?' Acerte com o Adm para voltar a pegar pedidos em dinheiro. Pix e cartão seguem liberados.':'')
+      +(rua.acertado?'<br>Já acertado hoje: '+dinheiro(rua.acertado)+'.':'')+'</div>'
+    : '';
+
+  /* Alertas: pedido novo e pedido que ficou pronto */
+  var ativos=minhas.concat(disponiveis).filter(function(p){return p.status!=='entregue'&&p.status!=='cancelado'});
+  var ids=ativos.map(function(p){return String(p.id)});
+  if(idsConhecidos!==null){
+    var novos=ids.filter(function(id){return idsConhecidos.indexOf(id)<0});
+    if(novos.length&&estadoOnline){
+      beep();mostrarBanner('🔔 PEDIDO NOVO! Olha a lista abaixo 👇');
+      if($('abaMoto').classList.contains('oculto')===false){
+        $('seloTurno').classList.remove('oculto');
+        trocarAbaEnt('turno');
+      }
+    }
+  }
+  idsConhecidos=ids;
+  var prontos=minhas.filter(function(p){return p.status==='pronto'}).map(function(p){return String(p.id)});
+  if(prontosConhecidos!==null){
+    var novosProntos=prontos.filter(function(id){return prontosConhecidos.indexOf(id)<0});
+    if(novosProntos.length){beep();mostrarBanner('✅ Pedido PRONTO para sair! 🏍️')}
+  }
+  prontosConhecidos=prontos;
+
+  /* Saída agrupada: rota com várias paradas */
+  var paraSair=minhas.filter(function(p){return p.aceito&&(p.status==='pronto'||p.status==='saiu')});
+  if(paraSair.length>=2){
+    var ordenados=paraSair.slice().sort(function(a,b){
+      var ba=semAcento(a.bairro),bb=semAcento(b.bairro);
+      return ba<bb?-1:(ba>bb?1:new Date(a.created_at)-new Date(b.created_at));
+    });
+    var destinos=ordenados.map(function(p){return encodeURIComponent((p.endereco||'')+', '+(p.bairro||'')+', Campo Grande MS')});
+    var rotaUrl='https://www.google.com/maps/dir/?api=1&destination='+destinos[destinos.length-1]
+      +'&waypoints='+destinos.slice(0,-1).join('|');
+    $('rotaAgrupada').innerHTML='<div class="card"><h2>🧭 Saída agrupada — '+ordenados.length+' paradas</h2>'
+      +'<p class="sub">Ordem sugerida: '+ordenados.map(function(p,i){return (i+1)+'º '+esc(p.cliente)+' ('+esc(p.bairro||'—')+')'}).join(' → ')+'</p>'
+      +'<div class="linha-btns"><a class="btnlink" style="background:var(--azul);color:#fff" target="_blank" rel="noopener" href="'+rotaUrl+'">🗺️ Abrir rota com todas as paradas</a></div></div>';
+  }else{
+    $('rotaAgrupada').innerHTML='';
+  }
+
+  var html='';
+  if(disponiveis.length){
+    html+='<h3 class="grupo">🔔 Disponíveis — aceite para pegar</h3>';
+    disponiveis.forEach(function(p){
+      html+=cartaoPedido(p,'<div class="linha-btns"><button class="btn-ok" onclick="aceitar('+p.id+')">✋ Aceitar esta entrega</button></div>','ent');
+    });
+  }
+  var minhasAtivas=minhas.filter(function(p){return p.status!=='entregue'&&p.status!=='cancelado'})
+    .sort(function(a,b){return ORDEM.indexOf(b.status)-ORDEM.indexOf(a.status)});
+  if(minhasAtivas.length){
+    html+='<h3 class="grupo">🏍️ Minhas entregas</h3>';
+    minhasAtivas.forEach(function(p){
+      var b='';
+      if(!p.aceito){
+        b='<div class="linha-btns"><button class="btn-ok" onclick="aceitar('+p.id+')">✋ Aceitar</button></div>';
+      }else if(p.status==='recebido'||p.status==='preparando'){
+        b='<div class="alerta-caixa" style="background:#0e2c4d;border-color:var(--azul);color:#bcd7f2">🍳 A cozinha ainda está preparando. Quando ficar pronto, toca o alerta aqui.</div>'
+          +'<div class="linha-btns"><button class="btn-ghost" onclick="mudarStatus('+p.id+',\'saiu\')">Saí mesmo assim</button></div>';
+      }else if(p.status==='pronto'){
+        b='<div class="linha-btns"><button class="btn-claro" onclick="mudarStatus('+p.id+',\'saiu\')">🏍️ Saí para entregar</button></div>';
+      }else if(p.status==='saiu'){
+        var tel=telWhats(p.telefone);
+        var nome=(p.cliente||'').split(' ')[0];
+        b='';
+        if(tel){
+          b+='<div class="linha-btns">'
+            +'<a class="btnlink" style="background:#25d366;color:#04160b" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent('Olá, '+nome+'! 👑 Aqui é o entregador da King Ventura, estou a caminho com seu pedido. 🏍️')+'">💬 Estou a caminho</a>'
+            +'<a class="btnlink" style="background:#25d366;color:#04160b" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent('Olá, '+nome+'! 👑 Cheguei aqui na frente com seu pedido da King Ventura. 🍕')+'">💬 Cheguei</a>'
+            +'</div>';
+        }
+        b+='<label>🔑 Código de entrega (o cliente informa os 4 números)</label>'
+          +'<input class="codigo-input" id="codigo-'+p.id+'" inputmode="numeric" maxlength="4" placeholder="••••">'
+          +'<div class="linha-btns"><button class="btn-ok" onclick="entregarComCodigo('+p.id+')">✔️ Confirmar entrega</button>'
+          +'<button class="btn-ghost" onclick="entregarSemCodigo(this,'+p.id+')">Cliente sem código</button></div>';
+      }
+      html+=cartaoPedido(p,b,'ent');
+    });
+  }
+  var minhasFeitas=minhas.filter(function(p){return p.status==='entregue'});
+  if(minhasFeitas.length){
+    html+='<h3 class="grupo">✅ Já entregues hoje ('+minhasFeitas.length+')</h3>';
+    minhasFeitas.forEach(function(p){html+=cartaoPedido(p,'','ent')});
+  }
+  $('listaEnt').innerHTML=html||'<div class="vazio">Nenhuma entrega para você ainda.<br>Quando cair pedido, toca o alerta aqui 🔔</div>';
+  renderSos();
+}
+
+/* ---------- Minha moto ---------- */
+var MOTO_ITENS=[
+  {id:'oleo',titulo:'🛢️ Óleo do motor',intervalo:1000},
+  {id:'pneu',titulo:'🛞 Pneus',intervalo:10000},
+  {id:'corrente',titulo:'⛓️ Corrente (lubrificar/esticar)',intervalo:500},
+  {id:'freio',titulo:'🛑 Freios',intervalo:5000},
+  {id:'revisao',titulo:'🔧 Revisão geral',intervalo:3000}
+];
+var DICAS_MOTO=[
+  '🛞 Calibre os pneus toda semana: pneu murcho gasta mais combustível e desgasta rápido.',
+  '⛓️ Corrente lubrificada dura muito mais e não arrebenta na rua. Um spray a cada 500 km resolve.',
+  '🛢️ Óleo vencido é o jeito mais caro de economizar. Troque no prazo e o motor agradece.',
+  '🏍️ Na chuva, dobre a distância do veículo da frente e evite frear forte em faixa pintada.',
+  '👀 Olhe para onde quer ir, não para o buraco: a moto segue o seu olhar.',
+  '🪖 Capacete bem afivelado, sempre. E viseira limpa à noite enxerga o dobro.',
+  '⛽ Abasteça antes da reserva: rodar no cheiro força a bomba de combustível.',
+  '🔦 Confira farol, lanterna e setas antes de sair para o turno. Ser visto é segurança.'
+];
+function motoSalva(){
+  try{return JSON.parse(localStorage.getItem('kv_moto_'+semAcento(usuario?usuario.nome:''))||'{}')}catch(e){return{}}
+}
+function carregarMoto(){
+  var dados=motoSalva();
+  $('motoOdometro').value=dados.odometro||'';
+  $('motoItens').innerHTML=MOTO_ITENS.map(function(item){
+    var d=(dados.itens&&dados.itens[item.id])||{};
+    return '<div class="moto-item"><div class="cab"><span class="titulo">'+item.titulo+'</span><span id="selo-'+item.id+'"></span></div>'
+      +'<div class="grid2">'
+      +'<div><label>Km da última vez</label><input id="moto-'+item.id+'-km" inputmode="numeric" value="'+esc(d.km||'')+'" placeholder="Ex.: 44000"></div>'
+      +'<div><label>Trocar a cada (km)</label><input id="moto-'+item.id+'-intervalo" inputmode="numeric" value="'+esc(d.intervalo||item.intervalo)+'"></div>'
+      +'</div>'
+      +'<div class="linha-btns"><button class="btn-ghost btn-mini" onclick="fizHojeMoto(\''+item.id+'\')">✔️ Fiz hoje (usa o odômetro atual)</button></div>'
+      +'<p class="sub" id="restante-'+item.id+'" style="margin-top:6px"></p></div>';
+  }).join('');
+  var dia=Math.floor(Date.now()/86400000);
+  $('dicaMoto').textContent='💡 Dica do dia: '+DICAS_MOTO[dia%DICAS_MOTO.length];
+  atualizarSelosMoto();
+}
+function lerMotoFormulario(){
+  var dados={odometro:numero($('motoOdometro').value),itens:{}};
+  MOTO_ITENS.forEach(function(item){
+    dados.itens[item.id]={
+      km:numero($('moto-'+item.id+'-km').value),
+      intervalo:numero($('moto-'+item.id+'-intervalo').value)||item.intervalo
+    };
+  });
+  return dados;
+}
+function atualizarSelosMoto(){
+  var dados=lerMotoFormulario();
+  MOTO_ITENS.forEach(function(item){
+    var d=dados.itens[item.id],selo=$('selo-'+item.id),rest=$('restante-'+item.id);
+    if(!selo||!rest)return;
+    if(!d.km||!dados.odometro){selo.innerHTML='<span class="chip">sem registro</span>';rest.textContent='Preencha o odômetro e o km da última vez para acompanhar.';return}
+    var restante=d.km+d.intervalo-dados.odometro;
+    if(restante<=0){selo.innerHTML='<span class="chip perigo">🔴 Vencida</span>';rest.textContent='Passou '+Math.abs(restante)+' km do prazo. Cuide disso antes do próximo turno!';}
+    else if(restante<=Math.max(100,d.intervalo*0.15)){selo.innerHTML='<span class="chip atencao">🟡 Vencendo</span>';rest.textContent='Faltam só '+restante+' km. Já agenda a troca.';}
+    else{selo.innerHTML='<span class="chip boa">🟢 Em dia</span>';rest.textContent='Faltam '+restante+' km para a próxima.';}
+  });
+}
+function salvarMoto(){
+  var dados=lerMotoFormulario();
+  localStorage.setItem('kv_moto_'+semAcento(usuario.nome),JSON.stringify(dados));
+  atualizarSelosMoto();
+  alert2('🔧 Moto salva! Os prazos foram recalculados.');
+}
+function fizHojeMoto(id){
+  var odo=numero($('motoOdometro').value);
+  if(!odo){alert2('Preencha o odômetro atual primeiro.');$('motoOdometro').focus();return}
+  $('moto-'+id+'-km').value=odo;
+  salvarMoto();
+}
+
+/* ---------- Instalar na tela inicial ---------- */
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();eventoInstalar=e;atualizarCardInstalar();
+});
+window.addEventListener('appinstalled',function(){
+  eventoInstalar=null;atualizarCardInstalar();
+  alert2('📲 App instalado na tela inicial. Bom turno, rei! 👑');
+});
+function jaInstalado(){
+  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+}
+function atualizarCardInstalar(){
+  var card=$('cardInstalar');if(!card)return;
+  card.classList.toggle('oculto',jaInstalado());
+}
+function instalarApp(){
+  if(eventoInstalar){
+    eventoInstalar['prompt'](); /* prompt nativo de instalação do navegador */
+    eventoInstalar.userChoice.then(function(escolha){
+      if(escolha&&escolha.outcome==='accepted') eventoInstalar=null;
+      atualizarCardInstalar();
+    });
+    return;
+  }
+  var caixa=$('instrucoesInstalar');
+  caixa.classList.toggle('oculto');
+  if(!caixa.classList.contains('oculto')) caixa.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function render(){
+  if(!usuario) return;
+  if(usuario.perfil==='adm'&&!$('telaAdm').classList.contains('oculto')) renderAdm();
+  if(usuario.perfil==='entregador'&&!$('telaEnt').classList.contains('oculto')) renderEnt();
+}
+
+(function init(){
+  $('listaBairros').innerHTML=BAIRROS.map(function(b){return '<option value="'+esc(b.nome)+'">'}).join('');
+  var c=config();
+  if(c){$('cfgUrl').value=c.url;$('cfgKey').value=c.key}
+  var ehIphone=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(ehIphone){
+    $('instrucoesInstalar').innerHTML='<ol class="passos">'
+      +'<li>Toque no botão <b>Compartilhar</b> (o quadradinho com seta pra cima) na barra do Safari.</li>'
+      +'<li>Deslize e toque em <b>Adicionar à Tela de Início</b>.</li>'
+      +'<li>Toque em <b>Adicionar</b>. Pronto: o ícone da King Ventura fica na sua tela, igual a um app. 👑</li></ol>';
+  }
+  dicaPin(); atualizarVisibilidadeConfig(); atualizarCardInstalar();
+  try{var u=JSON.parse(localStorage.getItem('kv_usuario')||'null');
+    if(u&&u.nome){usuario=u;$('loginNome').value=u.nome;selPerfil(u.perfil);abrirApp()}
+  }catch(e){}
+})();
+</script>
+
+
+</body></html>
